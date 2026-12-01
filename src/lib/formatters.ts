@@ -1,21 +1,19 @@
 import { AVATAR_PALETTE } from "@/lib/constants";
 
-export function formatINR(amount: number): string {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
+export function formatSAR(amount: number): string {
+  return `SAR ${new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 0,
-  }).format(amount);
+  }).format(amount)}`;
 }
 
-export function formatCompactINR(amount: number): string {
-  if (amount >= 10_000_000) {
-    return `₹${(amount / 10_000_000).toFixed(2)} Cr`;
+export function formatCompactSAR(amount: number): string {
+  if (amount >= 1_000_000) {
+    return `SAR ${(amount / 1_000_000).toFixed(2)}M`;
   }
-  if (amount >= 100_000) {
-    return `₹${(amount / 100_000).toFixed(2)} L`;
+  if (amount >= 1_000) {
+    return `SAR ${(amount / 1_000).toFixed(1)}K`;
   }
-  return formatINR(amount);
+  return formatSAR(amount);
 }
 
 export function formatDate(isoDate: string): string {

@@ -51,7 +51,7 @@ import {
 } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useEmployeeMutations } from "@/hooks/use-hr-queries";
-import { formatDate, formatINR } from "@/lib/formatters";
+import { formatDate, formatSAR } from "@/lib/formatters";
 import { useHRStore } from "@/store/use-hr-store";
 
 interface EmployeeDetailClientProps {
@@ -183,7 +183,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                   {t("employees.salaryCol")}
                 </p>
                 <p className="mt-0.5 text-base font-bold text-foreground tabular-nums">
-                  {formatINR(employee.salary)}
+                  {formatSAR(employee.salary)}
                 </p>
               </div>
               <div>
@@ -223,7 +223,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
 
         <TabsContent value="overview">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <Card className="border-border/80 bg-card shadow-xs">
+            <Card className="flex h-full flex-col border-border/80 bg-card shadow-xs">
               <CardHeader>
                 <CardTitle className="text-base">
                   {t("employees.personalInfo")}
@@ -266,7 +266,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
               </CardContent>
             </Card>
 
-            <Card className="border-border/80 bg-card shadow-xs">
+            <Card className="flex h-full flex-col border-border/80 bg-card shadow-xs">
               <CardHeader>
                 <CardTitle className="text-base">
                   {t("employees.employmentSummary")}
@@ -300,7 +300,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                     {t("employees.monthlyGross")}
                   </span>
                   <span className="font-medium tabular-nums">
-                    {formatINR(Math.round(employee.salary / 12))}
+                    {formatSAR(Math.round(employee.salary / 12))}
                   </span>
                 </div>
                 <Separator />
@@ -409,7 +409,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
 
         <TabsContent value="payroll">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <Card className="border-border/80 bg-card shadow-xs">
+            <Card className="flex h-full flex-col border-border/80 bg-card shadow-xs">
               <CardHeader>
                 <CardTitle className="text-base">
                   {t("employees.recentPayslips")}
@@ -433,7 +433,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                           {pay.month}
                         </TableCell>
                         <TableCell className="font-semibold tabular-nums">
-                          {formatINR(pay.netSalary)}
+                          {formatSAR(pay.netSalary)}
                         </TableCell>
                         <TableCell className="pe-5 text-end">
                           <StatusBadge status={pay.paymentStatus} />
@@ -445,7 +445,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
               </CardContent>
             </Card>
 
-            <Card className="border-border/80 bg-card shadow-xs">
+            <Card className="flex h-full flex-col border-border/80 bg-card shadow-xs">
               <CardHeader>
                 <CardTitle className="text-base">
                   {t("employees.performanceAppraisal")}

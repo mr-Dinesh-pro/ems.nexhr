@@ -51,7 +51,7 @@ export function AttendanceChart({
   ];
 
   return (
-    <Card className="border-border/80 bg-card shadow-xs">
+    <Card className="flex h-full flex-col border-border/80 bg-card shadow-xs">
       <CardHeader className="flex flex-row items-start justify-between gap-2 pb-2">
         <div>
           <CardTitle className="text-base font-semibold">
@@ -69,7 +69,7 @@ export function AttendanceChart({
         </Button>
       </CardHeader>
 
-      <CardContent className="space-y-5 pt-2">
+      <CardContent className="flex flex-1 flex-col justify-between space-y-5 pt-2">
         <div className="flex items-baseline justify-between">
           <div>
             <span className="text-3xl font-bold tracking-tight tabular-nums">

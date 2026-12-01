@@ -124,7 +124,7 @@ export function SidebarContent({
                 "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150",
                 collapsed && !isMobile && "justify-center px-2",
                 isActive
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_0_0_0_1px_rgba(79,70,229,0.12)]"
+                  ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_0_0_0_1px_rgba(4,120,87,0.18)]"
                   : "text-sidebar-foreground hover:bg-muted/70 hover:text-foreground"
               )}
             >

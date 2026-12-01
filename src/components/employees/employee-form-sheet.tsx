@@ -88,16 +88,16 @@ export function EmployeeFormSheet({
             id: nextEmployeeId,
             fullName: "",
             email: "",
-            phone: "+91 ",
+            phone: "+966 5",
             gender: "Male",
             dateOfBirth: "1996-05-15",
             department: departments[0]?.name ?? "Engineering",
             designation: "",
             employmentType: "Full-time",
             joiningDate: TODAY_ISO,
-            salary: 1200000,
-            manager: "Arjun Malhotra",
-            location: "Bengaluru",
+            salary: 180000,
+            manager: "Faisal Al-Harbi",
+            location: "Riyadh",
             status: "Active",
             profileImage: "",
           },
@@ -188,7 +188,7 @@ export function EmployeeFormSheet({
                 <Input
                   id="emp-fullname"
                   {...register("fullName")}
-                  placeholder="e.g. Aarav Kulkarni"
+                  placeholder="e.g. Abdullah Al-Qahtani"
                 />
                 {errors.fullName && (
                   <p className="text-xs text-destructive">
@@ -205,7 +205,7 @@ export function EmployeeFormSheet({
                   id="emp-email"
                   type="email"
                   {...register("email")}
-                  placeholder="name@nexhr.in"
+                  placeholder="name@nexhr.sa"
                 />
                 {errors.email && (
                   <p className="text-xs text-destructive">
@@ -219,7 +219,7 @@ export function EmployeeFormSheet({
                 <Input
                   id="emp-phone"
                   {...register("phone")}
-                  placeholder="+91 98201 12345"
+                  placeholder="+966 50 412 8890"
                 />
                 {errors.phone && (
                   <p className="text-xs text-destructive">
@@ -369,7 +369,7 @@ export function EmployeeFormSheet({
                 <Input
                   id="emp-manager"
                   {...register("manager")}
-                  placeholder="e.g. Arjun Malhotra"
+                  placeholder="e.g. Faisal Al-Harbi"
                 />
                 {errors.manager && (
                   <p className="text-xs text-destructive">

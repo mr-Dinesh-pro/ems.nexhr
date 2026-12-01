@@ -4,9 +4,9 @@ import * as React from "react";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
+  Banknote,
   Building2,
   FolderKanban,
-  IndianRupee,
   MapPin,
   MoreVertical,
   Pencil,
@@ -66,7 +66,7 @@ import {
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { DEPARTMENT_COLORS } from "@/lib/constants";
-import { formatCompactINR } from "@/lib/formatters";
+import { formatCompactSAR } from "@/lib/formatters";
 import {
   departmentFormSchema,
   DepartmentFormValues,
@@ -97,9 +97,9 @@ export function DepartmentsClient() {
       name: "",
       headName: "",
       headId: "EMP-1001",
-      budget: 25000000,
+      budget: 3500000,
       activeProjects: 4,
-      location: "Bengaluru",
+      location: "Riyadh",
       description: "",
     },
   });
@@ -121,9 +121,9 @@ export function DepartmentsClient() {
           name: "",
           headName: "",
           headId: "EMP-1001",
-          budget: 25000000,
+          budget: 3500000,
           activeProjects: 4,
-          location: "Bengaluru",
+          location: "Riyadh",
           description: "",
         });
       }
@@ -173,7 +173,7 @@ export function DepartmentsClient() {
         title={t("departments.title")}
         description={t("departments.description", {
           count: departments.length,
-          budget: formatCompactINR(totalBudget),
+          budget: formatCompactSAR(totalBudget),
           projects: totalProjects,
         })}
         actions={
@@ -213,7 +213,7 @@ export function DepartmentsClient() {
           return (
             <Card
               key={dept.id}
-              className="flex flex-col border-border/80 bg-card shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+              className="flex h-full flex-col border-border/80 bg-card shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
             >
               <CardHeader className="flex flex-row items-start justify-between gap-3 pb-3">
                 <div className="flex items-start gap-3">
@@ -270,52 +270,54 @@ export function DepartmentsClient() {
                 </DropdownMenu>
               </CardHeader>
 
-              <CardContent className="flex-1 space-y-4">
-                <p className="text-xs leading-relaxed text-muted-foreground">
+              <CardContent className="flex flex-1 flex-col justify-between space-y-4">
+                <p className="line-clamp-2 min-h-[2.5rem] text-xs leading-relaxed text-muted-foreground">
                   {dept.description}
                 </p>
 
-                <div className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-muted/30 p-2.5">
-                  <EmployeeAvatar name={dept.headName} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium text-muted-foreground">
-                      {t("departments.departmentHead")}
-                    </p>
-                    <p className="truncate text-xs font-semibold text-foreground">
-                      {dept.headName}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-3 gap-2 pt-1">
-                  <div className="rounded-lg bg-muted/40 p-2.5">
-                    <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                      <Users className="size-3" />
-                      {t("departments.staff")}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2.5 rounded-lg border border-border/70 bg-muted/30 p-2.5">
+                    <EmployeeAvatar name={dept.headName} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[11px] font-medium text-muted-foreground">
+                        {t("departments.departmentHead")}
+                      </p>
+                      <p className="truncate text-xs font-semibold text-foreground">
+                        {dept.headName}
+                      </p>
                     </div>
-                    <p className="mt-1 text-base font-bold tabular-nums">
-                      {deptEmployees.length}
-                    </p>
                   </div>
 
-                  <div className="rounded-lg bg-muted/40 p-2.5">
-                    <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                      <IndianRupee className="size-3" />
-                      {t("departments.budget")}
+                  <div className="grid grid-cols-3 gap-2 pt-1">
+                    <div className="flex min-h-[68px] flex-col justify-between rounded-lg bg-muted/40 p-2.5">
+                      <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                        <Users className="size-3 shrink-0" />
+                        <span className="truncate">{t("departments.staff")}</span>
+                      </div>
+                      <p className="mt-1 text-base font-bold tabular-nums">
+                        {deptEmployees.length}
+                      </p>
                     </div>
-                    <p className="mt-1 text-sm font-bold tabular-nums">
-                      {formatCompactINR(dept.budget)}
-                    </p>
-                  </div>
 
-                  <div className="rounded-lg bg-muted/40 p-2.5">
-                    <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                      <FolderKanban className="size-3" />
-                      {t("departments.projects")}
+                    <div className="flex min-h-[68px] flex-col justify-between rounded-lg bg-muted/40 p-2.5">
+                      <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                        <Banknote className="size-3 shrink-0" />
+                        <span className="truncate">{t("departments.budget")}</span>
+                      </div>
+                      <p className="mt-1 truncate text-sm font-bold tabular-nums">
+                        {formatCompactSAR(dept.budget)}
+                      </p>
                     </div>
-                    <p className="mt-1 text-base font-bold tabular-nums">
-                      {dept.activeProjects}
-                    </p>
+
+                    <div className="flex min-h-[68px] flex-col justify-between rounded-lg bg-muted/40 p-2.5">
+                      <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                        <FolderKanban className="size-3 shrink-0" />
+                        <span className="truncate">{t("departments.projects")}</span>
+                      </div>
+                      <p className="mt-1 text-base font-bold tabular-nums">
+                        {dept.activeProjects}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </CardContent>
@@ -378,7 +380,7 @@ export function DepartmentsClient() {
                 <Input
                   id="dept-location"
                   {...form.register("location")}
-                  placeholder="Bengaluru"
+                  placeholder="Riyadh"
                 />
               </div>
 
@@ -389,7 +391,7 @@ export function DepartmentsClient() {
                 <Input
                   id="dept-head"
                   {...form.register("headName")}
-                  placeholder="e.g. Arjun Malhotra"
+                  placeholder="e.g. Faisal Al-Harbi"
                 />
                 {form.formState.errors.headName && (
                   <p className="text-xs text-destructive">

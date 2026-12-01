@@ -56,12 +56,12 @@ export const CANDIDATE_STAGES: CandidateStage[] = [
 ];
 
 export const LOCATIONS = [
-  "Bengaluru",
-  "Mumbai",
-  "Hyderabad",
-  "Pune",
-  "Gurugram",
-  "Chennai",
+  "Riyadh",
+  "Jeddah",
+  "Dammam",
+  "Khobar",
+  "Makkah",
+  "Madinah",
 ] as const;
 
 export const TODAY_ISO = "2026-12-01";
@@ -69,7 +69,7 @@ export const TODAY_ISO = "2026-12-01";
 export const ATTENDANCE_DATES = [
   "2026-12-01",
   "2026-11-30",
-  "2026-11-27",
+  "2026-11-29",
   "2026-11-26",
   "2026-11-25",
 ] as const;
@@ -81,11 +81,11 @@ export const PAYROLL_MONTHS = [
 ] as const;
 
 export const DEPARTMENT_COLORS: Record<string, string> = {
-  Engineering: "#4f46e5",
-  Marketing: "#7c3aed",
+  Engineering: "#047857",
+  Marketing: "#d97706",
   "Human Resources": "#0ea5e9",
-  Finance: "#10b981",
-  Sales: "#f59e0b",
+  Finance: "#0d9488",
+  Sales: "#6366f1",
   Operations: "#ec4899",
 };
 

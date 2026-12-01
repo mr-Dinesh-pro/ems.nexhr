@@ -57,11 +57,11 @@ export function StatCard({
   const accent = ACCENT_CLASSES[accentColor];
 
   return (
-    <Card className="border-border/80 bg-card shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-      <CardContent className="p-5">
+    <Card className="h-full min-h-[152px] border-border/80 bg-card shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      <CardContent className="flex h-full flex-col justify-between p-5">
         <div className="flex items-start justify-between gap-3">
-          <div className="space-y-1">
-            <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <div className="min-w-0 flex-1 space-y-1">
+            <p className="truncate text-xs font-medium tracking-wide text-muted-foreground uppercase">
               {title}
             </p>
             <p className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
@@ -78,31 +78,38 @@ export function StatCard({
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between gap-2 text-xs">
-          <span
-            className={cn(
-              "inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-semibold",
-              trend === "up"
-                ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                : trend === "down"
-                  ? "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
-                  : "bg-muted text-muted-foreground"
-            )}
-          >
-            {trend === "up" && <ArrowUpRight className="size-3.5" />}
-            {trend === "down" && <ArrowDownRight className="size-3.5" />}
-            {change}
-          </span>
-          <span className="truncate text-muted-foreground">
-            {comparisonText}
-          </span>
-        </div>
+        <div className="mt-4 space-y-3">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span
+              className={cn(
+                "inline-flex shrink-0 items-center gap-0.5 rounded-full px-2 py-0.5 font-semibold",
+                trend === "up"
+                  ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+                  : trend === "down"
+                    ? "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
+                    : "bg-muted text-muted-foreground"
+              )}
+            >
+              {trend === "up" && <ArrowUpRight className="size-3.5" />}
+              {trend === "down" && <ArrowDownRight className="size-3.5" />}
+              {change}
+            </span>
+            <span className="truncate text-muted-foreground">
+              {comparisonText}
+            </span>
+          </div>
 
-        <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-          <div
-            className={cn("h-full rounded-full transition-all duration-500", accent.bar)}
-            style={{ width: `${Math.min(100, Math.max(8, progressValue))}%` }}
-          />
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+            <div
+              className={cn(
+                "h-full rounded-full transition-all duration-500",
+                accent.bar
+              )}
+              style={{
+                width: `${Math.min(100, Math.max(8, progressValue))}%`,
+              }}
+            />
+          </div>
         </div>
       </CardContent>
     </Card>

@@ -26,6 +26,12 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   React.useEffect(() => {
+    Promise.resolve(useHRStore.persist.rehydrate()).finally(() => {
+      useHRStore.getState().setHasHydrated(true);
+    });
+  }, []);
+
+  React.useEffect(() => {
     if (i18n.language !== locale) {
       void i18n.changeLanguage(locale);
     }

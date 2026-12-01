@@ -34,21 +34,21 @@ function buildAttendanceForDate(date: string, dateOffset: number): AttendanceRec
 
     if (status === "Present") {
       const minOffset = (index * 7 + dateOffset * 3) % 28;
-      const hour = minOffset < 10 ? "08" : "09";
+      const hour = minOffset < 10 ? "07" : "08";
       const mins = minOffset < 10 ? 45 + minOffset : minOffset - 10;
       checkIn = `${hour}:${String(mins).padStart(2, "0")} AM`;
       checkOut =
         dateOffset === 0 && index % 4 === 0
           ? null
-          : `06:${String(10 + (index % 35)).padStart(2, "0")} PM`;
+          : `05:${String(10 + (index % 35)).padStart(2, "0")} PM`;
       workingHours = checkOut ? `9h ${String(12 + (index % 25)).padStart(2, "0")}m` : "In Progress";
     } else if (status === "Late") {
       const lateMins = 36 + ((index * 3 + dateOffset) % 23);
-      checkIn = `09:${String(lateMins).padStart(2, "0")} AM`;
+      checkIn = `08:${String(lateMins).padStart(2, "0")} AM`;
       checkOut =
         dateOffset === 0 && index % 3 === 0
           ? null
-          : `06:${String(25 + (index % 30)).padStart(2, "0")} PM`;
+          : `05:${String(25 + (index % 30)).padStart(2, "0")} PM`;
       workingHours = checkOut ? `8h ${String(15 + (index % 25)).padStart(2, "0")}m` : "In Progress";
     }
 

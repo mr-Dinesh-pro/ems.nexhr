@@ -32,11 +32,11 @@ export function RecentEmployeesTable({ employees }: RecentEmployeesTableProps) {
   const { t } = useTranslation();
   const recent = [...employees]
     .sort((a, b) => b.joiningDate.localeCompare(a.joiningDate))
-    .slice(0, 6);
+    .slice(0, 9);
 
   return (
-    <Card className="border-border/80 bg-card shadow-xs">
-      <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
+    <Card className="flex h-full flex-col overflow-hidden border-border/80 bg-card shadow-xs">
+      <CardHeader className="flex flex-row items-center justify-between gap-2 border-b border-border/50 pb-3">
         <div>
           <CardTitle className="text-base font-semibold">
             {t("dashboard.recentEmployees")}
@@ -53,17 +53,27 @@ export function RecentEmployeesTable({ employees }: RecentEmployeesTableProps) {
         </Button>
       </CardHeader>
 
-      <CardContent className="px-0 pb-2">
+      <CardContent className="flex-1 px-0 pb-1 pt-0">
         <div className="overflow-x-auto">
-          <Table>
+          <Table className="w-full">
             <TableHeader>
-              <TableRow className="hover:bg-transparent">
-                <TableHead className="ps-5">{t("common.employeeId")}</TableHead>
-                <TableHead>{t("common.employee")}</TableHead>
-                <TableHead>{t("common.department")}</TableHead>
-                <TableHead>{t("common.designation")}</TableHead>
-                <TableHead>{t("dashboard.joiningDate")}</TableHead>
-                <TableHead className="pe-5 text-end">
+              <TableRow className="bg-muted/25 hover:bg-muted/25">
+                <TableHead className="w-[84px] ps-4 pe-2 text-xs">
+                  {t("employees.idCol")}
+                </TableHead>
+                <TableHead className="px-2 text-xs">
+                  {t("common.employee")}
+                </TableHead>
+                <TableHead className="hidden px-2 text-xs md:table-cell">
+                  {t("common.department")}
+                </TableHead>
+                <TableHead className="hidden px-2 text-xs lg:table-cell">
+                  {t("common.designation")}
+                </TableHead>
+                <TableHead className="hidden px-2 text-xs lg:table-cell">
+                  {t("employees.joinedCol")}
+                </TableHead>
+                <TableHead className="ps-2 pe-4 text-end text-xs">
                   {t("common.status")}
                 </TableHead>
               </TableRow>
@@ -72,43 +82,43 @@ export function RecentEmployeesTable({ employees }: RecentEmployeesTableProps) {
               {recent.map((emp) => (
                 <TableRow
                   key={emp.id}
-                  className="transition-colors hover:bg-muted/40"
+                  className="transition-colors hover:bg-emerald-500/[0.04]"
                 >
-                  <TableCell className="ps-5 font-mono text-xs text-muted-foreground">
+                  <TableCell className="ps-4 pe-2 py-2.5 font-mono text-xs text-muted-foreground whitespace-nowrap">
                     {emp.id}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="px-2 py-2.5">
                     <Link
                       href={`/employees/${emp.id}`}
-                      className="group flex items-center gap-2.5"
+                      className="group flex min-w-0 items-center gap-2"
                     >
                       <EmployeeAvatar
                         name={emp.fullName}
                         image={emp.profileImage}
                         size="sm"
                       />
-                      <div className="min-w-0">
+                      <div className="min-w-0 max-w-[145px]">
                         <p className="truncate text-sm font-medium text-foreground group-hover:text-primary">
                           {emp.fullName}
                         </p>
-                        <p className="truncate text-xs text-muted-foreground">
+                        <p className="truncate text-[11px] text-muted-foreground">
                           {emp.email}
                         </p>
                       </div>
                     </Link>
                   </TableCell>
-                  <TableCell className="text-sm text-foreground">
+                  <TableCell className="hidden px-2 py-2.5 text-xs font-medium text-foreground whitespace-nowrap md:table-cell">
                     {t(`departmentsMap.${emp.department}`, {
                       defaultValue: emp.department,
                     })}
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground">
+                  <TableCell className="hidden max-w-[135px] truncate px-2 py-2.5 text-xs text-muted-foreground lg:table-cell">
                     {emp.designation}
                   </TableCell>
-                  <TableCell className="text-sm text-muted-foreground tabular-nums">
+                  <TableCell className="hidden px-2 py-2.5 text-xs text-muted-foreground whitespace-nowrap tabular-nums lg:table-cell">
                     {formatDate(emp.joiningDate)}
                   </TableCell>
-                  <TableCell className="pe-5 text-end">
+                  <TableCell className="ps-2 pe-4 py-2.5 text-end whitespace-nowrap">
                     <StatusBadge status={emp.status} />
                   </TableCell>
                 </TableRow>

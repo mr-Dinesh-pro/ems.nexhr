@@ -24,7 +24,7 @@ export interface Employee {
   designation: string;
   employmentType: EmploymentType;
   joiningDate: string;
-  salary: number; // Annual CTC in INR
+  salary: number; // Annual package in SAR
   manager: string;
   location: string;
   status: EmployeeStatus;
@@ -36,7 +36,7 @@ export interface Department {
   name: DepartmentName;
   headId: string;
   headName: string;
-  budget: number; // Annual budget in INR
+  budget: number; // Annual budget in SAR
   activeProjects: number;
   location: string;
   description: string;

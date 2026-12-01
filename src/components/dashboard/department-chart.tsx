@@ -72,7 +72,7 @@ export function DepartmentChart({ employees }: DepartmentChartProps) {
   const activeSeg = segments.find((s) => s.name === hoveredDept);
 
   return (
-    <Card className="border-border/80 bg-card shadow-xs">
+    <Card className="flex h-full flex-col border-border/80 bg-card shadow-xs">
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-semibold">
           {t("dashboard.departmentDistribution")}
@@ -82,8 +82,8 @@ export function DepartmentChart({ employees }: DepartmentChartProps) {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="pt-2">
-        <div className="flex flex-col items-center gap-6 sm:flex-row">
+      <CardContent className="flex flex-1 items-center pt-2">
+        <div className="flex w-full flex-col items-center gap-6 sm:flex-row">
           <div className="relative flex size-40 shrink-0 items-center justify-center">
             <svg
               viewBox="0 0 144 144"

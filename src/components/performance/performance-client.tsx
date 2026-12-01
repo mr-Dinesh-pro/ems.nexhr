@@ -16,6 +16,7 @@ import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
+import { MetricCard } from "@/components/shared/metric-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -167,28 +168,15 @@ export function PerformanceClient() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {summaryCards.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Card key={item.label} className="border-border/80 bg-card shadow-xs">
-              <CardContent className="flex items-center justify-between p-5">
-                <div>
-                  <p className="text-xs font-medium text-muted-foreground">
-                    {item.label}
-                  </p>
-                  <p className="mt-1 text-2xl font-bold tabular-nums">
-                    {item.value}
-                  </p>
-                </div>
-                <div
-                  className={`flex size-10 items-center justify-center rounded-xl ${item.tone}`}
-                >
-                  <Icon className="size-5" />
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
+        {summaryCards.map((item) => (
+          <MetricCard
+            key={item.label}
+            label={item.label}
+            value={item.value}
+            icon={item.icon}
+            tone={item.tone}
+          />
+        ))}
       </div>
 
       <Card className="border-border/80 bg-card shadow-xs">

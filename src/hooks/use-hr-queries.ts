@@ -19,7 +19,7 @@ export function useEmployeesQuery() {
   const hasHydrated = useHRStore((s) => s.hasHydrated);
 
   return useQuery({
-    queryKey: [...hrQueryKeys.employees, employees.length, hasHydrated],
+    queryKey: [...hrQueryKeys.employees, employees, hasHydrated],
     queryFn: async () => employees,
     initialData: employees,
     initialDataUpdatedAt: 0,

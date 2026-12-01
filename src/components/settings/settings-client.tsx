@@ -203,11 +203,11 @@ export function SettingsClient() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="Asia/Kolkata (IST, UTC+05:30)">
-                          Asia/Kolkata (IST, UTC+05:30)
+                        <SelectItem value="Asia/Riyadh (AST, UTC+03:00)">
+                          Asia/Riyadh (AST, UTC+03:00)
                         </SelectItem>
-                        <SelectItem value="Asia/Singapore (SGT, UTC+08:00)">
-                          Asia/Singapore (SGT, UTC+08:00)
+                        <SelectItem value="Asia/Kuwait (AST, UTC+03:00)">
+                          Asia/Kuwait (AST, UTC+03:00)
                         </SelectItem>
                         <SelectItem value="UTC (GMT+00:00)">
                           UTC (GMT+00:00)
@@ -228,9 +228,11 @@ export function SettingsClient() {
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="April">April (India FY)</SelectItem>
                         <SelectItem value="January">
-                          January (Calendar Year)
+                          January (KSA Fiscal Year)
+                        </SelectItem>
+                        <SelectItem value="Hijri">
+                          Muharram (Hijri Calendar)
                         </SelectItem>
                       </SelectContent>
                     </Select>
@@ -403,7 +405,7 @@ export function SettingsClient() {
                           setTheme(option.id);
                           toast.success(`Theme switched to ${option.label}`);
                         }}
-                        className={`flex items-center gap-3 rounded-xl border p-4 text-start transition-all ${
+                        className={`flex h-full min-h-[76px] items-center gap-3 rounded-xl border p-4 text-start transition-all ${
                           active
                             ? "border-primary bg-primary/5 ring-1 ring-primary/30"
                             : "border-border hover:bg-muted/50"
@@ -466,7 +468,7 @@ export function SettingsClient() {
                               : "Switched language to English (LTR)"
                           );
                         }}
-                        className={`flex items-center gap-3 rounded-xl border p-4 text-start transition-all ${
+                        className={`flex h-full min-h-[76px] items-center gap-3 rounded-xl border p-4 text-start transition-all ${
                           active
                             ? "border-primary bg-primary/5 ring-1 ring-primary/30"
                             : "border-border hover:bg-muted/50"

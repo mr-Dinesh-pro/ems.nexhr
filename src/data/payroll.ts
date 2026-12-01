@@ -5,10 +5,13 @@ import { PaymentStatus, PayrollRecord } from "@/types";
 function buildPayrollForMonth(month: string, monthIdx: number): PayrollRecord[] {
   return INITIAL_EMPLOYEES.map((emp, idx) => {
     const monthlyGross = Math.round(emp.salary / 12);
-    const basicSalary = Math.round(monthlyGross * 0.52);
-    const allowances = Math.round(monthlyGross * 0.48);
-    const pfAndTax = Math.round(monthlyGross * 0.14) + 200;
-    const netSalary = basicSalary + allowances - pfAndTax;
+    // KSA standard breakdown: 65% Basic + 25% Housing + 10% Transport
+    const basicSalary = Math.round(monthlyGross * 0.65);
+    const housingAllowance = Math.round(monthlyGross * 0.25);
+    const allowances = monthlyGross - basicSalary;
+    // KSA GOSI employee contribution: 9.75% of (Basic + Housing)
+    const deductions = Math.round((basicSalary + housingAllowance) * 0.0975);
+    const netSalary = basicSalary + allowances - deductions;
 
     let paymentStatus: PaymentStatus = "Paid";
     if (monthIdx === 0) {
@@ -25,7 +28,7 @@ function buildPayrollForMonth(month: string, monthIdx: number): PayrollRecord[] 
       month,
       basicSalary,
       allowances,
-      deductions: pfAndTax,
+      deductions,
       netSalary,
       paymentStatus,
       paidOn: paymentStatus === "Paid" ? `${month}-28` : undefined,

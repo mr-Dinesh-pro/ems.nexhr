@@ -40,7 +40,7 @@ export function EmployeeGrowthChart({
   const activeItem = data[hoveredIdx ?? data.length - 1];
 
   return (
-    <Card className="border-border/80 bg-card shadow-xs">
+    <Card className="flex h-full flex-col border-border/80 bg-card shadow-xs">
       <CardHeader className="flex flex-col gap-2 pb-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <CardTitle className="text-base font-semibold">
@@ -64,7 +64,7 @@ export function EmployeeGrowthChart({
         </div>
       </CardHeader>
 
-      <CardContent className="pt-4">
+      <CardContent className="flex flex-1 flex-col justify-end pt-4">
         <div className="flex h-56 items-end gap-2 sm:gap-3">
           {data.map((item, idx) => {
             const heightPct = Math.round(
@@ -98,7 +98,7 @@ export function EmployeeGrowthChart({
                       "w-full max-w-[30px] rounded-t-md transition-all duration-300",
                       isActive
                         ? "bg-primary shadow-sm"
-                        : "bg-indigo-200/80 group-hover:bg-indigo-400 dark:bg-indigo-950/80 dark:group-hover:bg-indigo-700"
+                        : "bg-emerald-200/80 group-hover:bg-emerald-400 dark:bg-emerald-950/75 dark:group-hover:bg-emerald-700"
                     )}
                     style={{ height: `${heightPct}%` }}
                   />

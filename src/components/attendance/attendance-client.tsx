@@ -19,6 +19,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
+import { MetricCard } from "@/components/shared/metric-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -94,9 +95,9 @@ export function AttendanceClient() {
         employeeName: emp.fullName,
         department: emp.department,
         date: selectedDate,
-        checkIn: emp.status === "On Leave" ? null : "09:10 AM",
-        checkOut: emp.status === "On Leave" ? null : "06:15 PM",
-        workingHours: emp.status === "On Leave" ? "0h 00m" : "9h 05m",
+        checkIn: emp.status === "On Leave" ? null : "08:05 AM",
+        checkOut: emp.status === "On Leave" ? null : "05:15 PM",
+        workingHours: emp.status === "On Leave" ? "0h 00m" : "9h 10m",
         status: (emp.status === "On Leave"
           ? "On Leave"
           : "Present") as AttendanceStatus,
@@ -246,29 +247,16 @@ export function AttendanceClient() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-        {summaryCards.map((card) => {
-          const Icon = card.icon;
-          return (
-            <Card key={card.label} className="border-border/80 bg-card shadow-xs">
-              <CardContent className="flex items-center justify-between gap-2 p-4">
-                <div>
-                  <p className="text-xs font-medium text-muted-foreground">
-                    {card.label}
-                  </p>
-                  <p className="mt-1 text-2xl font-bold tabular-nums">
-                    {card.value}
-                  </p>
-                </div>
-                <div
-                  className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${card.tone}`}
-                >
-                  <Icon className="size-4.5" />
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        {summaryCards.map((card) => (
+          <MetricCard
+            key={card.label}
+            label={card.label}
+            value={card.value}
+            icon={card.icon}
+            tone={card.tone}
+          />
+        ))}
       </div>
 
       <Card className="border-border/80 bg-card shadow-xs">

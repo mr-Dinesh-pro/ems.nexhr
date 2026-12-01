@@ -33,16 +33,16 @@ import {
 } from "@/types";
 
 const DEFAULT_SETTINGS: HRSettings = {
-  companyName: "NEXHR Technologies Pvt. Ltd.",
-  companyEmail: "peopleops@nexhr.in",
-  timezone: "Asia/Kolkata (IST, UTC+05:30)",
-  workingHoursStart: "09:30",
-  workingHoursEnd: "18:30",
-  fiscalYearStart: "April",
-  userName: "Ananya Sharma",
-  userEmail: "ananya.sharma@nexhr.in",
+  companyName: "NEXHR Saudi Arabia Co.",
+  companyEmail: "peopleops@nexhr.sa",
+  timezone: "Asia/Riyadh (AST, UTC+03:00)",
+  workingHoursStart: "08:00",
+  workingHoursEnd: "17:00",
+  fiscalYearStart: "January",
+  userName: "Noura Al-Qahtani",
+  userEmail: "noura.qahtani@nexhr.sa",
   userDesignation: "VP of People Operations",
-  userLocation: "Bengaluru",
+  userLocation: "Riyadh",
   compactMode: false,
   emailNotifications: true,
   leaveAlertNotifications: true,
@@ -174,16 +174,17 @@ export const useHRStore = create<HRStoreState>()(
           employeeName: employee.fullName,
           department: employee.department,
           date: TODAY_ISO,
-          checkIn: employee.status === "On Leave" ? null : "09:15 AM",
+          checkIn: employee.status === "On Leave" ? null : "08:05 AM",
           checkOut: null,
           workingHours:
             employee.status === "On Leave" ? "0h 00m" : "In Progress",
           status: employee.status === "On Leave" ? "On Leave" : "Present",
         };
         const monthlyGross = Math.round(employee.salary / 12);
-        const basicSalary = Math.round(monthlyGross * 0.52);
-        const allowances = Math.round(monthlyGross * 0.48);
-        const deductions = Math.round(monthlyGross * 0.14) + 200;
+        const basicSalary = Math.round(monthlyGross * 0.65);
+        const housingAllowance = Math.round(monthlyGross * 0.25);
+        const allowances = monthlyGross - basicSalary;
+        const deductions = Math.round((basicSalary + housingAllowance) * 0.0975);
         const newPayroll: PayrollRecord = {
           id: `PAY-2026-11-${employee.id}`,
           employeeId: employee.id,
@@ -333,12 +334,12 @@ export const useHRStore = create<HRStoreState>()(
         const emp = get().employees.find((e) => e.id === employeeId);
         const nowCheckIn =
           status === "Present"
-            ? "09:10 AM"
+            ? "08:05 AM"
             : status === "Late"
-              ? "09:48 AM"
+              ? "08:48 AM"
               : null;
         const nowCheckOut =
-          status === "Present" || status === "Late" ? "06:15 PM" : null;
+          status === "Present" || status === "Late" ? "05:15 PM" : null;
         const workingHours =
           status === "Present"
             ? "9h 05m"
@@ -617,7 +618,23 @@ export const useHRStore = create<HRStoreState>()(
         }),
     }),
     {
-      name: "nexhr-workspace-storage-v1",
+      name: "nexhr-workspace-storage-ksa-v2",
+      skipHydration: true,
+      partialize: (state) => ({
+        employees: state.employees,
+        departments: state.departments,
+        attendance: state.attendance,
+        leaves: state.leaves,
+        payroll: state.payroll,
+        jobs: state.jobs,
+        candidates: state.candidates,
+        performance: state.performance,
+        activities: state.activities,
+        notifications: state.notifications,
+        settings: state.settings,
+        locale: state.locale,
+        sidebarCollapsed: state.sidebarCollapsed,
+      }),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);
       },

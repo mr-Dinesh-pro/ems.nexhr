@@ -2,19 +2,20 @@
 
 import * as React from "react";
 import {
+  Banknote,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock3,
   Download,
   FileText,
-  IndianRupee,
   Search,
   Wallet,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
+import { MetricCard } from "@/components/shared/metric-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -48,9 +49,9 @@ import { usePayrollQuery } from "@/hooks/use-hr-queries";
 import { PAYROLL_MONTHS } from "@/lib/constants";
 import {
   downloadCSV,
-  formatCompactINR,
+  formatCompactSAR,
   formatDate,
-  formatINR,
+  formatSAR,
 } from "@/lib/formatters";
 import { useHRStore } from "@/store/use-hr-store";
 import { PayrollRecord } from "@/types";
@@ -119,10 +120,10 @@ export function PayrollClient() {
         "Employee ID",
         "Employee Name",
         "Department",
-        "Basic Salary (INR)",
-        "Allowances (INR)",
-        "Deductions (INR)",
-        "Net Salary (INR)",
+        "Basic Salary (SAR)",
+        "Allowances (SAR)",
+        "GOSI Deductions (SAR)",
+        "Net Salary (SAR)",
         "Status",
       ],
       filtered.map((r) => [
@@ -142,14 +143,14 @@ export function PayrollClient() {
   const summaryCards = [
     {
       label: t("payroll.totalMonthlyPayroll"),
-      value: formatCompactINR(totalPayroll),
+      value: formatCompactSAR(totalPayroll),
       icon: Wallet,
       tone: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400",
     },
     {
       label: t("payroll.averageNetSalary"),
-      value: formatINR(avgSalary),
-      icon: IndianRupee,
+      value: formatSAR(avgSalary),
+      icon: Banknote,
       tone: "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400",
     },
     {
@@ -196,28 +197,15 @@ export function PayrollClient() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {summaryCards.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Card key={item.label} className="border-border/80 bg-card shadow-xs">
-              <CardContent className="flex items-center justify-between p-5">
-                <div>
-                  <p className="text-xs font-medium text-muted-foreground">
-                    {item.label}
-                  </p>
-                  <p className="mt-1 text-2xl font-bold tabular-nums">
-                    {item.value}
-                  </p>
-                </div>
-                <div
-                  className={`flex size-10 items-center justify-center rounded-xl ${item.tone}`}
-                >
-                  <Icon className="size-5" />
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
+        {summaryCards.map((item) => (
+          <MetricCard
+            key={item.label}
+            label={item.label}
+            value={item.value}
+            icon={item.icon}
+            tone={item.tone}
+          />
+        ))}
       </div>
 
       <Card className="border-border/80 bg-card shadow-xs">
@@ -357,16 +345,16 @@ export function PayrollClient() {
                       })}
                     </TableCell>
                     <TableCell className="text-sm tabular-nums">
-                      {formatINR(rec.basicSalary)}
+                      {formatSAR(rec.basicSalary)}
                     </TableCell>
                     <TableCell className="text-sm text-emerald-600 dark:text-emerald-400 tabular-nums">
-                      +{formatINR(rec.allowances)}
+                      +{formatSAR(rec.allowances)}
                     </TableCell>
                     <TableCell className="text-sm text-rose-600 dark:text-rose-400 tabular-nums">
-                      -{formatINR(rec.deductions)}
+                      -{formatSAR(rec.deductions)}
                     </TableCell>
                     <TableCell className="font-semibold tabular-nums">
-                      {formatINR(rec.netSalary)}
+                      {formatSAR(rec.netSalary)}
                     </TableCell>
                     <TableCell>
                       <StatusBadge status={rec.paymentStatus} />
@@ -474,7 +462,7 @@ export function PayrollClient() {
                     {t("payroll.basicSalary")}
                   </span>
                   <span className="font-medium tabular-nums">
-                    {formatINR(payslipTarget.basicSalary)}
+                    {formatSAR(payslipTarget.basicSalary)}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -482,7 +470,7 @@ export function PayrollClient() {
                     {t("payroll.hraAllowances")}
                   </span>
                   <span className="font-medium text-emerald-600 dark:text-emerald-400 tabular-nums">
-                    +{formatINR(payslipTarget.allowances)}
+                    +{formatSAR(payslipTarget.allowances)}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -490,14 +478,14 @@ export function PayrollClient() {
                     {t("payroll.pfTds")}
                   </span>
                   <span className="font-medium text-rose-600 dark:text-rose-400 tabular-nums">
-                    -{formatINR(payslipTarget.deductions)}
+                    -{formatSAR(payslipTarget.deductions)}
                   </span>
                 </div>
                 <Separator className="my-2" />
                 <div className="flex justify-between text-base font-bold">
                   <span>{t("payroll.netPayable")}</span>
                   <span className="text-primary tabular-nums">
-                    {formatINR(payslipTarget.netSalary)}
+                    {formatSAR(payslipTarget.netSalary)}
                   </span>
                 </div>
               </div>

@@ -2,7 +2,7 @@
 
 **NEXHR** is a modern, enterprise-grade Employee Management Dashboard (HRMS) built with Next.js 16 (App Router), React 19, TypeScript (strict mode), Tailwind CSS v4, Shadcn UI, Zustand, TanStack React Query, React Hook Form, Zod, and Next Themes.
 
-This is a **frontend-only HR platform** backed by a deterministic 248-employee dataset with persistent browser `localStorage` state (`nexhr-workspace-storage-v1`).
+This is a **frontend-only HR platform** backed by a deterministic 248-employee dataset with persistent browser `localStorage` state (`nexhr-workspace-storage-ksa-v2`).
 
 ---
 
@@ -12,14 +12,14 @@ This is a **frontend-only HR platform** backed by a deterministic 248-employee d
 
 | Field | Value |
 | --- | --- |
-| **Administrator Name** | `Ananya Sharma` |
+| **Administrator Name** | `Noura Al-Qahtani` |
 | **Employee ID** | `EMP-1002` |
-| **Corporate Email** | `ananya.sharma@nexhr.in` |
+| **Corporate Email** | `noura.qahtani@nexhr.sa` |
 | **Designation** | `VP of People Operations` |
 | **Department** | `Human Resources` |
-| **Primary Location** | `Bengaluru` |
-| **Organization** | `NEXHR Technologies Pvt. Ltd.` |
-| **HR Operations Email** | `peopleops@nexhr.in` |
+| **Primary Location** | `Riyadh` |
+| **Organization** | `NEXHR Saudi Arabia Co.` |
+| **HR Operations Email** | `peopleops@nexhr.sa` |
 
 You can edit the administrator profile at any time on **`/settings` → Profile**, or restore the initial 248-employee demo state via **Reset Demo Data** in the top-right user menu or `/settings`.
 
@@ -39,7 +39,7 @@ You can edit the administrator profile at any time on **`/settings` → Profile*
   - Full CRUD via React Hook Form + Zod validation in a slide-over `Sheet` drawer, `AlertDialog` delete confirmation, and CSV export.
   - Dedicated employee profile page (`/employees/[id]`) with personal details, employment summary, attendance logs, leave history, payslips, and appraisal score.
 - **Department Management (`/departments`)**
-  - Department cards showing department head, live staff count, annual budget in INR (`₹`), and active projects.
+  - Department cards showing department head, live staff count, annual budget in SAR (`SAR`), and active projects.
   - Add, edit, and delete departments, plus a slide-over drawer to browse all employees in a department.
 - **Attendance Management (`/attendance`)**
   - Daily summary KPIs (Total, Present, Absent, Late Arrivals, Attendance Rate).
@@ -48,8 +48,8 @@ You can edit the administrator profile at any time on **`/settings` → Profile*
   - Summary cards (Total, Pending, Approved, Rejected) across `Casual`, `Sick`, `Annual`, `Maternity`, and `Unpaid` leave types.
   - Submit new leave requests (React Hook Form + Zod), inspect full details, and approve/reject with `AlertDialog` confirmation.
 - **Payroll Management (`/payroll`)**
-  - INR (`₹`) formatted monthly payroll table with Basic Salary, Allowances, Deductions, Net Salary, and Payment Status.
-  - Month selector, search & filters, digital payslip preview dialog, individual/batch disbursement actions, and CSV export.
+  - KSA-compliant SAR payroll table with Basic Salary, Housing & Transport Allowances, GOSI Deductions, Net Salary, and Payment Status.
+  - Month selector, search & filters, digital payslip preview dialog (`SARIE / Mudad WPS`), individual/batch disbursement actions, and CSV export.
 - **Recruitment & Hiring (`/recruitment`)**
   - Requisition KPIs, Job Openings table (with status updates and Post Job Opening modal), and interactive 5-stage Candidate Pipeline (`Applied`, `Screening`, `Interview`, `Selected`, `Rejected`).
 - **Performance Management (`/performance`)**
@@ -156,4 +156,4 @@ src/
 
 - All initial records are generated deterministically in `src/data/` with consistent employee IDs (`EMP-1001` – `EMP-1248`) and department links across modules.
 - Mutations run through `useHRStore` (`src/store/use-hr-store.ts`) and TanStack Query hooks (`src/hooks/use-hr-queries.ts`), automatically updating cross-module state (e.g., adding an employee creates corresponding attendance/payroll entries and logs an entry in Recent Activities).
-- All changes persist across browser refreshes in `localStorage` under the key `nexhr-workspace-storage-v1`.
+- All changes persist across browser refreshes in `localStorage` under the key `nexhr-workspace-storage-ksa-v2`.

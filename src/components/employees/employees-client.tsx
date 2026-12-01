@@ -59,7 +59,7 @@ import {
 } from "@/components/ui/table";
 import { useEmployeeMutations, useEmployeesQuery } from "@/hooks/use-hr-queries";
 import { EMPLOYEE_STATUSES } from "@/lib/constants";
-import { downloadCSV, formatDate, formatINR } from "@/lib/formatters";
+import { downloadCSV, formatDate, formatSAR } from "@/lib/formatters";
 import { useHRStore } from "@/store/use-hr-store";
 import { Employee } from "@/types";
 
@@ -84,7 +84,7 @@ export function EmployeesClient() {
   const [sortKey, setSortKey] = React.useState<SortKey>("id");
   const [sortDir, setSortDir] = React.useState<"asc" | "desc">("asc");
   const [page, setPage] = React.useState(1);
-  const pageSize = 10;
+  const [pageSize, setPageSize] = React.useState(15);
 
   const [formOpen, setFormOpen] = React.useState(
     searchParams.get("action") === "add"
@@ -155,7 +155,7 @@ export function EmployeesClient() {
         "Designation",
         "Type",
         "Joining Date",
-        "Annual CTC (INR)",
+        "Annual Salary (SAR)",
         "Location",
         "Status",
       ],
@@ -434,7 +434,7 @@ export function EmployeesClient() {
                         {formatDate(emp.joiningDate)}
                       </TableCell>
                       <TableCell className="text-sm font-medium tabular-nums">
-                        {formatINR(emp.salary)}
+                        {formatSAR(emp.salary)}
                       </TableCell>
                       <TableCell>
                         <StatusBadge status={emp.status} />
@@ -487,21 +487,44 @@ export function EmployeesClient() {
           {/* Pagination */}
           {filtered.length > 0 && (
             <div className="flex flex-col items-center justify-between gap-3 border-t border-border px-5 py-3.5 text-xs text-muted-foreground sm:flex-row">
-              <p className="tabular-nums">
-                {t("common.showing")}{" "}
-                <span className="font-semibold text-foreground">
-                  {(safePage - 1) * pageSize + 1}
-                </span>{" "}
-                {t("common.to")}{" "}
-                <span className="font-semibold text-foreground">
-                  {Math.min(safePage * pageSize, filtered.length)}
-                </span>{" "}
-                {t("common.of")}{" "}
-                <span className="font-semibold text-foreground">
-                  {filtered.length}
-                </span>{" "}
-                {t("employees.title")}
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="tabular-nums">
+                  {t("common.showing")}{" "}
+                  <span className="font-semibold text-foreground">
+                    {(safePage - 1) * pageSize + 1}
+                  </span>{" "}
+                  {t("common.to")}{" "}
+                  <span className="font-semibold text-foreground">
+                    {Math.min(safePage * pageSize, filtered.length)}
+                  </span>{" "}
+                  {t("common.of")}{" "}
+                  <span className="font-semibold text-foreground">
+                    {filtered.length}
+                  </span>{" "}
+                  {t("employees.title")}
+                </p>
+
+                <div className="flex items-center gap-1.5">
+                  <span>{t("common.rowsPerPage")}:</span>
+                  <Select
+                    value={String(pageSize)}
+                    onValueChange={(val) => {
+                      setPageSize(Number(val));
+                      setPage(1);
+                    }}
+                  >
+                    <SelectTrigger className="h-7 w-[68px] text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="10">10</SelectItem>
+                      <SelectItem value="15">15</SelectItem>
+                      <SelectItem value="25">25</SelectItem>
+                      <SelectItem value="50">50</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
 
               <div className="flex items-center gap-2">
                 <Button

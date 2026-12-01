@@ -6,7 +6,7 @@ export const employeeFormSchema = z.object({
   email: z.string().email("Enter a valid corporate email address"),
   phone: z
     .string()
-    .min(10, "Enter a valid phone number")
+    .min(10, "Enter a valid KSA phone number (+966...)")
     .max(18, "Phone number is too long"),
   gender: z.enum(["Male", "Female", "Non-binary"]),
   dateOfBirth: z.string().min(4, "Date of birth is required"),
@@ -15,9 +15,9 @@ export const employeeFormSchema = z.object({
   employmentType: z.enum(["Full-time", "Part-time", "Contract", "Intern"]),
   joiningDate: z.string().min(4, "Joining date is required"),
   salary: z
-    .number({ error: "Enter a valid annual CTC" })
-    .min(180000, "Annual CTC must be at least ₹1,80,000")
-    .max(50000000, "Annual CTC exceeds limit"),
+    .number({ error: "Enter a valid annual package" })
+    .min(36000, "Annual salary must be at least SAR 36,000")
+    .max(5000000, "Annual salary exceeds limit"),
   manager: z.string().min(2, "Reporting manager is required"),
   location: z.string().min(2, "Work location is required"),
   status: z.enum(["Active", "On Leave", "Probation", "Inactive"]),
@@ -32,7 +32,7 @@ export const departmentFormSchema = z.object({
   headId: z.string().min(3, "Head employee ID is required"),
   budget: z
     .number({ error: "Enter a valid budget" })
-    .min(500000, "Budget must be at least ₹5,00,000"),
+    .min(250000, "Budget must be at least SAR 250,000"),
   activeProjects: z
     .number({ error: "Enter active projects count" })
     .min(0, "Cannot be negative")

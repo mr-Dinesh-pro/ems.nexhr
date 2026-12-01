@@ -1,7 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { Briefcase, CalendarOff, Plus, UserCheck, Users } from "lucide-react";
+import {
+  Briefcase,
+  CalendarDays,
+  CalendarOff,
+  MapPin,
+  Plus,
+  ShieldCheck,
+  Sparkles,
+  UserCheck,
+  Users,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AttendanceChart } from "@/components/dashboard/attendance-chart";
 import { DepartmentChart } from "@/components/dashboard/department-chart";
@@ -57,6 +67,36 @@ export function DashboardOverview() {
           </>
         }
       />
+
+      {/* Saudi Corporate Executive Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/20 bg-gradient-to-r from-emerald-500/[0.06] via-card to-amber-500/[0.06] px-4 py-2.5 text-xs shadow-xs">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+          <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-800 dark:text-emerald-300">
+            <MapPin className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            {t("dashboard.ksaHubLabel")}
+          </span>
+          <span className="hidden h-3.5 w-px bg-border sm:inline-block" />
+          <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+            <CalendarDays className="size-3.5 text-primary" />
+            {t("dashboard.ksaWorkweek")}
+          </span>
+          <span className="hidden h-3.5 w-px bg-border sm:inline-block" />
+          <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+            <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
+            {t("dashboard.wpsGosiSynced")}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
+            {t("dashboard.nitaqatTier")}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-semibold text-amber-700 dark:text-amber-300">
+            <Sparkles className="size-3" />
+            {t("dashboard.saudiVisionTag")}
+          </span>
+        </div>
+      </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

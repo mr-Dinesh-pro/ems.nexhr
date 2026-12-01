@@ -15,6 +15,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
+import { MetricCard } from "@/components/shared/metric-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -71,8 +72,8 @@ export function RecruitmentClient() {
   const [jobTitle, setJobTitle] = React.useState("");
   const [jobDept, setJobDept] = React.useState("Engineering");
   const [jobType, setJobType] = React.useState<EmploymentType>("Full-time");
-  const [jobLoc, setJobLoc] = React.useState("Bengaluru");
-  const [jobSalary, setJobSalary] = React.useState("₹18L – ₹25L");
+  const [jobLoc, setJobLoc] = React.useState("Riyadh");
+  const [jobSalary, setJobSalary] = React.useState("SAR 18K – 25K / mo");
 
   const openPositions = jobs.filter((j) => j.status === "Open").length;
   const totalApplications = jobs.reduce((sum, j) => sum + j.applications, 0);
@@ -176,28 +177,15 @@ export function RecruitmentClient() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {summaryCards.map((item) => {
-          const Icon = item.icon;
-          return (
-            <Card key={item.label} className="border-border/80 bg-card shadow-xs">
-              <CardContent className="flex items-center justify-between p-5">
-                <div>
-                  <p className="text-xs font-medium text-muted-foreground">
-                    {item.label}
-                  </p>
-                  <p className="mt-1 text-2xl font-bold tabular-nums">
-                    {item.value}
-                  </p>
-                </div>
-                <div
-                  className={`flex size-10 items-center justify-center rounded-xl ${item.tone}`}
-                >
-                  <Icon className="size-5" />
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
+        {summaryCards.map((item) => (
+          <MetricCard
+            key={item.label}
+            label={item.label}
+            value={item.value}
+            icon={item.icon}
+            tone={item.tone}
+          />
+        ))}
       </div>
 
       <Card className="border-border/80 bg-card shadow-xs">
@@ -269,7 +257,7 @@ export function RecruitmentClient() {
         </TabsList>
 
         <TabsContent value="pipeline" className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {CANDIDATE_STAGES.map((stage) => {
               const count = filteredCandidates.filter(
                 (c) => c.stage === stage
@@ -281,14 +269,14 @@ export function RecruitmentClient() {
                   onClick={() =>
                     setStageFilter((prev) => (prev === stage ? "all" : stage))
                   }
-                  className={`rounded-xl border p-3 text-start transition-all ${
+                  className={`flex h-full min-h-[96px] flex-col justify-between rounded-xl border p-3.5 text-start transition-all ${
                     stageFilter === stage
                       ? "border-primary bg-primary/5 ring-1 ring-primary/30"
                       : "border-border/80 bg-card hover:bg-muted/50"
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-muted-foreground">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-xs font-medium text-muted-foreground">
                       {t(`statuses.${stage}`, { defaultValue: stage })}
                     </span>
                     <StatusBadge status={stage} />
