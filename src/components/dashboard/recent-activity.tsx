@@ -1,0 +1,98 @@
+"use client";
+
+import {
+  CalendarCheck2,
+  CalendarOff,
+  CreditCard,
+  UserCheck,
+  UserPlus,
+} from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { ActivityItem, ActivityType } from "@/types";
+
+const ACTIVITY_META: Record<
+  ActivityType,
+  { icon: typeof UserPlus; badge: string }
+> = {
+  employee_joined: {
+    icon: UserPlus,
+    badge:
+      "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400",
+  },
+  leave_submitted: {
+    icon: CalendarOff,
+    badge:
+      "bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400",
+  },
+  profile_updated: {
+    icon: UserCheck,
+    badge:
+      "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400",
+  },
+  attendance_marked: {
+    icon: CalendarCheck2,
+    badge:
+      "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
+  },
+  payroll_processed: {
+    icon: CreditCard,
+    badge: "bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400",
+  },
+};
+
+interface RecentActivityProps {
+  activities: ActivityItem[];
+}
+
+export function RecentActivity({ activities }: RecentActivityProps) {
+  return (
+    <Card className="border-border/80 bg-card shadow-xs">
+      <CardHeader className="pb-3">
+        <CardTitle className="text-base font-semibold">
+          Recent Activities
+        </CardTitle>
+        <CardDescription>Live People Operations audit timeline</CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        <div className="relative space-y-5 before:absolute before:top-2 before:bottom-2 before:left-4 before:w-px before:bg-border">
+          {activities.slice(0, 6).map((item) => {
+            const meta = ACTIVITY_META[item.type];
+            const Icon = meta.icon;
+            return (
+              <div key={item.id} className="relative flex gap-3.5 pl-1">
+                <div
+                  className={`relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full ring-4 ring-card ${meta.badge}`}
+                >
+                  <Icon className="size-3.5" />
+                </div>
+                <div className="min-w-0 flex-1 space-y-0.5 pt-0.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="truncate text-sm font-medium text-foreground">
+                      {item.title}
+                    </p>
+                    <span className="shrink-0 text-[11px] text-muted-foreground">
+                      {item.timestamp}
+                    </span>
+                  </div>
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                  <p className="text-[11px] font-medium text-muted-foreground/80">
+                    By {item.actor}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
