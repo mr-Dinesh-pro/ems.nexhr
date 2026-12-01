@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import {
   Bell,
   Building2,
+  Languages,
   Monitor,
   Moon,
   Palette,
@@ -13,6 +14,7 @@ import {
   Sun,
   User,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { PageHeader } from "@/components/shared/page-header";
@@ -48,10 +50,12 @@ import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useHRStore } from "@/store/use-hr-store";
+import { Locale } from "@/types";
 
 const emptySubscribe = () => () => {};
 
 export function SettingsClient() {
+  const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
   const mounted = React.useSyncExternalStore(
     emptySubscribe,
@@ -60,6 +64,8 @@ export function SettingsClient() {
   );
 
   const settings = useHRStore((s) => s.settings);
+  const locale = useHRStore((s) => s.locale);
+  const setLocale = useHRStore((s) => s.setLocale);
   const updateSettings = useHRStore((s) => s.updateSettings);
   const resetAllData = useHRStore((s) => s.resetAllData);
 
@@ -109,16 +115,16 @@ export function SettingsClient() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Settings"
-        description="Configure NEXHR workspace defaults, profile identity, theme appearance, and alerts."
+        title={t("settings.title")}
+        description={t("settings.description")}
         actions={
           <Button
             variant="outline"
             size="sm"
             onClick={() => setResetOpen(true)}
           >
-            <RotateCcw className="mr-1.5 size-4" />
-            Reset Demo Data
+            <RotateCcw className="me-1.5 size-4" />
+            {t("settings.resetDemoData")}
           </Button>
         }
       />
@@ -126,20 +132,20 @@ export function SettingsClient() {
       <Tabs defaultValue="general" className="space-y-4">
         <TabsList className="flex-wrap">
           <TabsTrigger value="general">
-            <Building2 className="mr-1.5 size-4" />
-            General
+            <Building2 className="me-1.5 size-4" />
+            {t("settings.tabGeneral")}
           </TabsTrigger>
           <TabsTrigger value="profile">
-            <User className="mr-1.5 size-4" />
-            Profile
+            <User className="me-1.5 size-4" />
+            {t("settings.tabProfile")}
           </TabsTrigger>
           <TabsTrigger value="appearance">
-            <Palette className="mr-1.5 size-4" />
-            Appearance
+            <Palette className="me-1.5 size-4" />
+            {t("settings.tabAppearance")}
           </TabsTrigger>
           <TabsTrigger value="notifications">
-            <Bell className="mr-1.5 size-4" />
-            Notifications
+            <Bell className="me-1.5 size-4" />
+            {t("settings.tabNotifications")}
           </TabsTrigger>
         </TabsList>
 
@@ -148,17 +154,16 @@ export function SettingsClient() {
             <form onSubmit={handleSaveGeneral}>
               <CardHeader>
                 <CardTitle className="text-base">
-                  Organization & Shift Configuration
+                  {t("settings.orgTitle")}
                 </CardTitle>
-                <CardDescription>
-                  Workspace defaults used across Attendance, Payroll, and Leave
-                  policies.
-                </CardDescription>
+                <CardDescription>{t("settings.orgDesc")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="org-name">Company Name</Label>
+                    <Label htmlFor="org-name">
+                      {t("settings.companyName")}
+                    </Label>
                     <Input
                       id="org-name"
                       value={formState.companyName}
@@ -171,7 +176,9 @@ export function SettingsClient() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="org-email">HR Operations Email</Label>
+                    <Label htmlFor="org-email">
+                      {t("settings.companyEmail")}
+                    </Label>
                     <Input
                       id="org-email"
                       type="email"
@@ -185,7 +192,7 @@ export function SettingsClient() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Default Timezone</Label>
+                    <Label>{t("settings.timezone")}</Label>
                     <Select
                       value={formState.timezone}
                       onValueChange={(val) =>
@@ -209,7 +216,7 @@ export function SettingsClient() {
                     </Select>
                   </div>
                   <div className="space-y-1.5">
-                    <Label>Fiscal Year Start</Label>
+                    <Label>{t("settings.fiscalYearStart")}</Label>
                     <Select
                       value={formState.fiscalYearStart}
                       onValueChange={(val) =>
@@ -229,7 +236,9 @@ export function SettingsClient() {
                     </Select>
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="shift-start">Standard Shift Start</Label>
+                    <Label htmlFor="shift-start">
+                      {t("settings.shiftStart")}
+                    </Label>
                     <Input
                       id="shift-start"
                       type="time"
@@ -243,7 +252,7 @@ export function SettingsClient() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="shift-end">Standard Shift End</Label>
+                    <Label htmlFor="shift-end">{t("settings.shiftEnd")}</Label>
                     <Input
                       id="shift-end"
                       type="time"
@@ -260,8 +269,8 @@ export function SettingsClient() {
               </CardContent>
               <CardFooter className="justify-end border-t border-border/70 pt-4">
                 <Button type="submit" size="sm">
-                  <Save className="mr-1.5 size-4" />
-                  Save General Settings
+                  <Save className="me-1.5 size-4" />
+                  {t("settings.saveGeneral")}
                 </Button>
               </CardFooter>
             </form>
@@ -273,12 +282,9 @@ export function SettingsClient() {
             <form onSubmit={handleSaveProfile}>
               <CardHeader>
                 <CardTitle className="text-base">
-                  Administrator Profile
+                  {t("settings.profileTitle")}
                 </CardTitle>
-                <CardDescription>
-                  Displayed in the sidebar footer, header bar, and approval
-                  audit logs.
-                </CardDescription>
+                <CardDescription>{t("settings.profileDesc")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-5">
                 <div className="flex items-center gap-4">
@@ -297,7 +303,7 @@ export function SettingsClient() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="prof-name">Full Name</Label>
+                    <Label htmlFor="prof-name">{t("settings.fullName")}</Label>
                     <Input
                       id="prof-name"
                       value={formState.userName}
@@ -310,7 +316,9 @@ export function SettingsClient() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="prof-email">Work Email</Label>
+                    <Label htmlFor="prof-email">
+                      {t("settings.workEmail")}
+                    </Label>
                     <Input
                       id="prof-email"
                       type="email"
@@ -324,7 +332,9 @@ export function SettingsClient() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="prof-title">Designation</Label>
+                    <Label htmlFor="prof-title">
+                      {t("settings.designation")}
+                    </Label>
                     <Input
                       id="prof-title"
                       value={formState.userDesignation}
@@ -337,7 +347,7 @@ export function SettingsClient() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="prof-loc">Primary Hub</Label>
+                    <Label htmlFor="prof-loc">{t("settings.primaryHub")}</Label>
                     <Input
                       id="prof-loc"
                       value={formState.userLocation}
@@ -353,8 +363,8 @@ export function SettingsClient() {
               </CardContent>
               <CardFooter className="justify-end border-t border-border/70 pt-4">
                 <Button type="submit" size="sm">
-                  <Save className="mr-1.5 size-4" />
-                  Save Profile
+                  <Save className="me-1.5 size-4" />
+                  {t("settings.saveProfile")}
                 </Button>
               </CardFooter>
             </form>
@@ -364,23 +374,24 @@ export function SettingsClient() {
         <TabsContent value="appearance">
           <Card className="border-border/80 bg-card shadow-xs">
             <CardHeader>
-              <CardTitle className="text-base">Theme & Interface</CardTitle>
-              <CardDescription>
-                Customize the NEXHR visual appearance across light and dark
-                modes.
-              </CardDescription>
+              <CardTitle className="text-base">
+                {t("settings.appearanceTitle")}
+              </CardTitle>
+              <CardDescription>{t("settings.appearanceDesc")}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div>
-                <Label className="text-sm font-medium">Color Theme</Label>
+                <Label className="text-sm font-medium">
+                  {t("settings.colorTheme")}
+                </Label>
                 <p className="mb-3 text-xs text-muted-foreground">
-                  Select your preferred interface palette.
+                  {t("settings.colorThemeDesc")}
                 </p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {[
-                    { id: "light", label: "Light", icon: Sun },
-                    { id: "dark", label: "Dark", icon: Moon },
-                    { id: "system", label: "System", icon: Monitor },
+                    { id: "light", label: t("settings.light"), icon: Sun },
+                    { id: "dark", label: t("settings.dark"), icon: Moon },
+                    { id: "system", label: t("settings.system"), icon: Monitor },
                   ].map((option) => {
                     const Icon = option.icon;
                     const active = mounted && theme === option.id;
@@ -392,7 +403,7 @@ export function SettingsClient() {
                           setTheme(option.id);
                           toast.success(`Theme switched to ${option.label}`);
                         }}
-                        className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-all ${
+                        className={`flex items-center gap-3 rounded-xl border p-4 text-start transition-all ${
                           active
                             ? "border-primary bg-primary/5 ring-1 ring-primary/30"
                             : "border-border hover:bg-muted/50"
@@ -405,8 +416,67 @@ export function SettingsClient() {
                           </p>
                           <p className="text-xs text-muted-foreground">
                             {option.id === "system"
-                              ? "Match OS preference"
-                              : `${option.label} palette`}
+                              ? t("settings.matchOs")
+                              : t("settings.paletteSuffix", {
+                                  label: option.label,
+                                })}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <Separator />
+
+              {/* Display Language Selector */}
+              <div>
+                <Label className="text-sm font-medium">
+                  {t("settings.displayLanguage")}
+                </Label>
+                <p className="mb-3 text-xs text-muted-foreground">
+                  {t("settings.displayLanguageDesc")}
+                </p>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {(
+                    [
+                      {
+                        id: "en",
+                        label: t("settings.englishOption"),
+                        sub: "Left-to-Right",
+                      },
+                      {
+                        id: "ar",
+                        label: t("settings.arabicOption"),
+                        sub: "من اليمين إلى اليسار",
+                      },
+                    ] as const
+                  ).map((lang) => {
+                    const active = mounted && locale === lang.id;
+                    return (
+                      <button
+                        key={lang.id}
+                        type="button"
+                        onClick={() => {
+                          setLocale(lang.id as Locale);
+                          toast.success(
+                            lang.id === "ar"
+                              ? "تم التبديل إلى اللغة العربية (RTL)"
+                              : "Switched language to English (LTR)"
+                          );
+                        }}
+                        className={`flex items-center gap-3 rounded-xl border p-4 text-start transition-all ${
+                          active
+                            ? "border-primary bg-primary/5 ring-1 ring-primary/30"
+                            : "border-border hover:bg-muted/50"
+                        }`}
+                      >
+                        <Languages className="size-4 text-primary" />
+                        <div>
+                          <p className="text-sm font-semibold">{lang.label}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {lang.sub}
                           </p>
                         </div>
                       </button>
@@ -419,9 +489,11 @@ export function SettingsClient() {
 
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-sm font-medium">Compact Sidebar Mode</p>
+                  <p className="text-sm font-medium">
+                    {t("settings.compactMode")}
+                  </p>
                   <p className="text-xs text-muted-foreground">
-                    Prefer collapsed icon-rail navigation on desktop viewports.
+                    {t("settings.compactModeDesc")}
                   </p>
                 </div>
                 <Switch
@@ -445,33 +517,33 @@ export function SettingsClient() {
           <Card className="border-border/80 bg-card shadow-xs">
             <CardHeader>
               <CardTitle className="text-base">
-                Notification Preferences
+                {t("settings.notificationsTitle")}
               </CardTitle>
               <CardDescription>
-                Choose which People Operations events trigger alerts.
+                {t("settings.notificationsDesc")}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {[
                 {
                   key: "emailNotifications" as const,
-                  title: "Daily HR Digest Emails",
-                  desc: "Receive a morning summary of headcount, onboarding, and attendance.",
+                  title: t("settings.notifDigest"),
+                  desc: t("settings.notifDigestDesc"),
                 },
                 {
                   key: "leaveAlertNotifications" as const,
-                  title: "Leave Approval Alerts",
-                  desc: "Instant notification when employees submit new time-off requests.",
+                  title: t("settings.notifLeave"),
+                  desc: t("settings.notifLeaveDesc"),
                 },
                 {
                   key: "payrollReminders" as const,
-                  title: "Monthly Payroll Cut-off Reminders",
-                  desc: "Reminder 3 days before scheduled salary disbursement.",
+                  title: t("settings.notifPayroll"),
+                  desc: t("settings.notifPayrollDesc"),
                 },
                 {
                   key: "attendanceAlerts" as const,
-                  title: "Late Check-in & Absence Thresholds",
-                  desc: "Alert department heads when daily attendance dips below 85%.",
+                  title: t("settings.notifAttendance"),
+                  desc: t("settings.notifAttendanceDesc"),
                 },
               ].map((pref) => (
                 <div
@@ -499,25 +571,25 @@ export function SettingsClient() {
       <AlertDialog open={resetOpen} onOpenChange={setResetOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Reset Workspace Demo Data?</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("settings.resetModalTitle")}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              This restores all employees, departments, attendance logs, leave
-              requests, payroll records, and settings back to the initial
-              248-employee dataset.
+              {t("settings.resetModalDesc")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
                 resetAllData();
                 setDraftOverrides({});
-                toast.success("Workspace reset to initial demo data");
+                toast.success(t("header.resetSuccessToast"));
                 setResetOpen(false);
               }}
             >
-              Reset Everything
+              {t("settings.resetConfirm")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

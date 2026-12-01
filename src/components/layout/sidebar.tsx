@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { NAV_ITEMS } from "@/components/layout/nav-items";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
+  TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -27,9 +29,12 @@ export function SidebarContent({
   onNavigate,
   isMobile = false,
 }: SidebarContentProps) {
+  const { t } = useTranslation();
   const pathname = usePathname();
   const settings = useHRStore((s) => s.settings);
   const leaves = useHRStore((s) => s.leaves);
+  const locale = useHRStore((s) => s.locale);
+  const isRtl = locale === "ar";
   const pendingLeaves = leaves.filter((l) => l.status === "Pending").length;
 
   return (
@@ -52,10 +57,10 @@ export function SidebarContent({
           {(!collapsed || isMobile) && (
             <div className="flex flex-col leading-none">
               <span className="text-base font-bold tracking-tight text-foreground">
-                NEXHR
+                {t("brand.name")}
               </span>
               <span className="mt-0.5 text-[11px] font-medium text-muted-foreground">
-                Employee Management
+                {t("brand.subtitle")}
               </span>
             </div>
           )}
@@ -66,10 +71,14 @@ export function SidebarContent({
             variant="ghost"
             size="icon-sm"
             onClick={onToggleCollapse}
-            aria-label="Collapse sidebar"
+            aria-label={t("header.collapseSidebar")}
             className="text-muted-foreground hover:text-foreground"
           >
-            <ChevronLeft className="size-4" />
+            {isRtl ? (
+              <ChevronRight className="size-4" />
+            ) : (
+              <ChevronLeft className="size-4" />
+            )}
           </Button>
         )}
       </div>
@@ -81,10 +90,14 @@ export function SidebarContent({
             variant="ghost"
             size="icon-sm"
             onClick={onToggleCollapse}
-            aria-label="Expand sidebar"
+            aria-label={t("header.expandSidebar")}
             className="text-muted-foreground hover:text-foreground"
           >
-            <ChevronRight className="size-4" />
+            {isRtl ? (
+              <ChevronLeft className="size-4" />
+            ) : (
+              <ChevronRight className="size-4" />
+            )}
           </Button>
         </div>
       )}
@@ -100,6 +113,7 @@ export function SidebarContent({
             (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
           const Icon = item.icon;
           const showPendingBadge = item.href === "/leaves" && pendingLeaves > 0;
+          const label = t(item.labelKey);
 
           const linkEl = (
             <Link
@@ -117,7 +131,7 @@ export function SidebarContent({
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-primary"
+                  className="absolute start-0 top-1.5 bottom-1.5 w-1 rounded-e-full bg-primary"
                 />
               )}
               <Icon
@@ -130,7 +144,7 @@ export function SidebarContent({
               />
               {(!collapsed || isMobile) && (
                 <>
-                  <span className="flex-1 truncate">{item.label}</span>
+                  <span className="flex-1 truncate">{label}</span>
                   {showPendingBadge && (
                     <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary/15 px-1.5 text-[11px] font-semibold text-primary">
                       {pendingLeaves}
@@ -143,10 +157,14 @@ export function SidebarContent({
 
           if (collapsed && !isMobile) {
             return (
-              <Tooltip key={item.href}>
-                <TooltipTrigger asChild>{linkEl}</TooltipTrigger>
-                <TooltipContent side="right">{item.label}</TooltipContent>
-              </Tooltip>
+              <TooltipProvider key={item.href} delayDuration={150}>
+                <Tooltip>
+                  <TooltipTrigger asChild>{linkEl}</TooltipTrigger>
+                  <TooltipContent side={isRtl ? "left" : "right"}>
+                    {label}
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             );
           }
 
@@ -188,7 +206,7 @@ export function DesktopSidebar() {
   return (
     <aside
       className={cn(
-        "hidden md:flex md:shrink-0 md:flex-col border-r border-sidebar-border transition-all duration-200",
+        "hidden md:flex md:shrink-0 md:flex-col border-e border-sidebar-border transition-all duration-200",
         sidebarCollapsed ? "md:w-[72px]" : "md:w-64"
       )}
     >

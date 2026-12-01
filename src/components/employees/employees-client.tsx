@@ -16,6 +16,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeFormSheet } from "@/components/employees/employee-form-sheet";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
@@ -71,6 +72,7 @@ type SortKey =
   | "status";
 
 export function EmployeesClient() {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const { data: employees } = useEmployeesQuery();
   const departments = useHRStore((s) => s.departments);
@@ -184,13 +186,13 @@ export function EmployeesClient() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Employees"
-        description={`Manage ${employees.length} workforce records, roles, and reporting lines.`}
+        title={t("employees.title")}
+        description={t("employees.description", { count: employees.length })}
         actions={
           <>
             <Button variant="outline" size="sm" onClick={handleExportCSV}>
-              <Download className="mr-1.5 size-4" />
-              Export CSV
+              <Download className="me-1.5 size-4" />
+              {t("common.exportCsv")}
             </Button>
             <Button
               size="sm"
@@ -199,8 +201,8 @@ export function EmployeesClient() {
                 setFormOpen(true);
               }}
             >
-              <Plus className="mr-1.5 size-4" />
-              Add Employee
+              <Plus className="me-1.5 size-4" />
+              {t("employees.addEmployee")}
             </Button>
           </>
         }
@@ -211,15 +213,15 @@ export function EmployeesClient() {
         <CardContent className="p-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="relative flex-1 md:max-w-sm">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                placeholder="Search by name, ID, email or role..."
-                className="pl-8"
+                placeholder={t("employees.searchPlaceholder")}
+                className="ps-8"
               />
             </div>
 
@@ -232,13 +234,15 @@ export function EmployeesClient() {
                 }}
               >
                 <SelectTrigger className="w-44">
-                  <SelectValue placeholder="All Departments" />
+                  <SelectValue placeholder={t("common.allDepartments")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Departments</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allDepartments")}
+                  </SelectItem>
                   {departments.map((d) => (
                     <SelectItem key={d.id} value={d.name}>
-                      {d.name}
+                      {t(`departmentsMap.${d.name}`, { defaultValue: d.name })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -252,13 +256,15 @@ export function EmployeesClient() {
                 }}
               >
                 <SelectTrigger className="w-36">
-                  <SelectValue placeholder="All Statuses" />
+                  <SelectValue placeholder={t("common.allStatuses")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Statuses</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allStatuses")}
+                  </SelectItem>
                   {EMPLOYEE_STATUSES.map((st) => (
                     <SelectItem key={st} value={st}>
-                      {st}
+                      {t(`statuses.${st}`, { defaultValue: st })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -277,7 +283,7 @@ export function EmployeesClient() {
                     setPage(1);
                   }}
                 >
-                  Clear filters
+                  {t("common.clearFilters")}
                 </Button>
               )}
             </div>
@@ -294,11 +300,10 @@ export function EmployeesClient() {
                 <Users className="size-6" />
               </div>
               <h3 className="mt-4 text-sm font-semibold text-foreground">
-                No employees match your criteria
+                {t("employees.emptyTitle")}
               </h3>
               <p className="mt-1 max-w-sm text-xs text-muted-foreground">
-                Adjust your search or filters, or add a new team member to the
-                organization.
+                {t("employees.emptyDesc")}
               </p>
               <Button
                 variant="outline"
@@ -310,7 +315,7 @@ export function EmployeesClient() {
                   setStatusFilter("all");
                 }}
               >
-                Reset Filters
+                {t("common.resetFilters")}
               </Button>
             </div>
           ) : (
@@ -318,13 +323,13 @@ export function EmployeesClient() {
               <Table>
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
-                    <TableHead className="pl-5">
+                    <TableHead className="ps-5">
                       <button
                         type="button"
                         onClick={() => handleSort("id")}
                         className="inline-flex items-center gap-1 font-medium hover:text-foreground"
                       >
-                        ID
+                        {t("employees.idCol")}
                         <ArrowUpDown className="size-3" />
                       </button>
                     </TableHead>
@@ -334,7 +339,7 @@ export function EmployeesClient() {
                         onClick={() => handleSort("fullName")}
                         className="inline-flex items-center gap-1 font-medium hover:text-foreground"
                       >
-                        Employee
+                        {t("common.employee")}
                         <ArrowUpDown className="size-3" />
                       </button>
                     </TableHead>
@@ -344,19 +349,19 @@ export function EmployeesClient() {
                         onClick={() => handleSort("department")}
                         className="inline-flex items-center gap-1 font-medium hover:text-foreground"
                       >
-                        Department
+                        {t("common.department")}
                         <ArrowUpDown className="size-3" />
                       </button>
                     </TableHead>
-                    <TableHead>Designation</TableHead>
-                    <TableHead>Location</TableHead>
+                    <TableHead>{t("common.designation")}</TableHead>
+                    <TableHead>{t("common.location")}</TableHead>
                     <TableHead>
                       <button
                         type="button"
                         onClick={() => handleSort("joiningDate")}
                         className="inline-flex items-center gap-1 font-medium hover:text-foreground"
                       >
-                        Joined
+                        {t("employees.joinedCol")}
                         <ArrowUpDown className="size-3" />
                       </button>
                     </TableHead>
@@ -366,7 +371,7 @@ export function EmployeesClient() {
                         onClick={() => handleSort("salary")}
                         className="inline-flex items-center gap-1 font-medium hover:text-foreground"
                       >
-                        Annual CTC
+                        {t("employees.salaryCol")}
                         <ArrowUpDown className="size-3" />
                       </button>
                     </TableHead>
@@ -376,11 +381,13 @@ export function EmployeesClient() {
                         onClick={() => handleSort("status")}
                         className="inline-flex items-center gap-1 font-medium hover:text-foreground"
                       >
-                        Status
+                        {t("common.status")}
                         <ArrowUpDown className="size-3" />
                       </button>
                     </TableHead>
-                    <TableHead className="pr-5 text-right">Actions</TableHead>
+                    <TableHead className="pe-5 text-end">
+                      {t("common.actions")}
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -389,7 +396,7 @@ export function EmployeesClient() {
                       key={emp.id}
                       className="transition-colors hover:bg-muted/40"
                     >
-                      <TableCell className="pl-5 font-mono text-xs text-muted-foreground">
+                      <TableCell className="ps-5 font-mono text-xs text-muted-foreground">
                         {emp.id}
                       </TableCell>
                       <TableCell>
@@ -412,7 +419,11 @@ export function EmployeesClient() {
                           </div>
                         </Link>
                       </TableCell>
-                      <TableCell className="text-sm">{emp.department}</TableCell>
+                      <TableCell className="text-sm">
+                        {t(`departmentsMap.${emp.department}`, {
+                          defaultValue: emp.department,
+                        })}
+                      </TableCell>
                       <TableCell className="text-sm text-muted-foreground">
                         {emp.designation}
                       </TableCell>
@@ -428,7 +439,7 @@ export function EmployeesClient() {
                       <TableCell>
                         <StatusBadge status={emp.status} />
                       </TableCell>
-                      <TableCell className="pr-5 text-right">
+                      <TableCell className="pe-5 text-end">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button
@@ -443,7 +454,7 @@ export function EmployeesClient() {
                             <DropdownMenuItem asChild>
                               <Link href={`/employees/${emp.id}`}>
                                 <Eye className="size-4" />
-                                View Profile
+                                {t("employees.viewProfile")}
                               </Link>
                             </DropdownMenuItem>
                             <DropdownMenuItem
@@ -453,7 +464,7 @@ export function EmployeesClient() {
                               }}
                             >
                               <Pencil className="size-4" />
-                              Edit Details
+                              {t("employees.editDetails")}
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
@@ -461,7 +472,7 @@ export function EmployeesClient() {
                               onClick={() => setDeleteTarget(emp)}
                             >
                               <Trash2 className="size-4" />
-                              Delete Employee
+                              {t("employees.deleteEmployee")}
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -477,19 +488,19 @@ export function EmployeesClient() {
           {filtered.length > 0 && (
             <div className="flex flex-col items-center justify-between gap-3 border-t border-border px-5 py-3.5 text-xs text-muted-foreground sm:flex-row">
               <p className="tabular-nums">
-                Showing{" "}
+                {t("common.showing")}{" "}
                 <span className="font-semibold text-foreground">
                   {(safePage - 1) * pageSize + 1}
                 </span>{" "}
-                to{" "}
+                {t("common.to")}{" "}
                 <span className="font-semibold text-foreground">
                   {Math.min(safePage * pageSize, filtered.length)}
                 </span>{" "}
-                of{" "}
+                {t("common.of")}{" "}
                 <span className="font-semibold text-foreground">
                   {filtered.length}
                 </span>{" "}
-                employees
+                {t("employees.title")}
               </p>
 
               <div className="flex items-center gap-2">
@@ -499,11 +510,11 @@ export function EmployeesClient() {
                   disabled={safePage <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                 >
-                  <ChevronLeft className="mr-1 size-4" />
-                  Previous
+                  <ChevronLeft className="me-1 size-4 rtl:rotate-180" />
+                  {t("common.previous")}
                 </Button>
                 <span className="px-2 font-medium text-foreground tabular-nums">
-                  Page {safePage} of {totalPages}
+                  {t("common.page")} {safePage} {t("common.of")} {totalPages}
                 </span>
                 <Button
                   variant="outline"
@@ -511,8 +522,8 @@ export function EmployeesClient() {
                   disabled={safePage >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 >
-                  Next
-                  <ChevronRight className="ml-1 size-4" />
+                  {t("common.next")}
+                  <ChevronRight className="ms-1 size-4 rtl:rotate-180" />
                 </Button>
               </div>
             </div>
@@ -520,7 +531,6 @@ export function EmployeesClient() {
         </CardContent>
       </Card>
 
-      {/* Reusable Add/Edit Form Sheet */}
       <EmployeeFormSheet
         open={formOpen}
         onOpenChange={(open) => {
@@ -530,7 +540,6 @@ export function EmployeesClient() {
         employee={editingEmployee}
       />
 
-      {/* Delete Confirmation Dialog */}
       <AlertDialog
         open={Boolean(deleteTarget)}
         onOpenChange={(open) => {
@@ -539,23 +548,23 @@ export function EmployeesClient() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Employee Record</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("employees.deleteDialogTitle")}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove{" "}
-              <span className="font-semibold text-foreground">
-                {deleteTarget?.fullName}
-              </span>{" "}
-              ({deleteTarget?.id}) from NEXHR? Associated attendance, leave, and
-              payroll entries will also be cleared.
+              {t("employees.deleteDialogDesc", {
+                name: deleteTarget?.fullName ?? "",
+                id: deleteTarget?.id ?? "",
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={handleConfirmDelete}
             >
-              Delete Employee
+              {t("employees.deleteEmployee")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

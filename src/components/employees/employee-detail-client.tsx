@@ -15,6 +15,7 @@ import {
   Trash2,
   UserCheck,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeFormSheet } from "@/components/employees/employee-form-sheet";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
@@ -57,6 +58,7 @@ interface EmployeeDetailClientProps {
 }
 
 export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
+  const { t } = useTranslation();
   const router = useRouter();
   const employees = useHRStore((s) => s.employees);
   const attendance = useHRStore((s) => s.attendance);
@@ -74,15 +76,16 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
     return (
       <Card className="border-border/80 bg-card shadow-xs">
         <CardContent className="flex flex-col items-center justify-center py-16 text-center">
-          <h2 className="text-lg font-semibold">Employee Not Found</h2>
+          <h2 className="text-lg font-semibold">
+            {t("employees.notFoundTitle")}
+          </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            No employee record exists for ID{" "}
-            <span className="font-mono">{id}</span>.
+            {t("employees.notFoundDesc", { id })}
           </p>
           <Button variant="outline" className="mt-4" asChild>
             <Link href="/employees">
-              <ArrowLeft className="mr-1.5 size-4" />
-              Back to Employees
+              <ArrowLeft className="me-1.5 size-4 rtl:rotate-180" />
+              {t("employees.backToEmployees")}
             </Link>
           </Button>
         </CardContent>
@@ -108,23 +111,23 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Button variant="ghost" size="sm" className="w-fit" asChild>
           <Link href="/employees">
-            <ArrowLeft className="mr-1.5 size-4" />
-            Back to Employees
+            <ArrowLeft className="me-1.5 size-4 rtl:rotate-180" />
+            {t("employees.backToEmployees")}
           </Link>
         </Button>
 
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" onClick={() => setEditOpen(true)}>
-            <Pencil className="mr-1.5 size-4" />
-            Edit Profile
+            <Pencil className="me-1.5 size-4" />
+            {t("employees.editProfile")}
           </Button>
           <Button
             variant="destructive"
             size="sm"
             onClick={() => setDeleteOpen(true)}
           >
-            <Trash2 className="mr-1.5 size-4" />
-            Delete
+            <Trash2 className="me-1.5 size-4" />
+            {t("common.delete")}
           </Button>
         </div>
       </div>
@@ -147,7 +150,10 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                   <StatusBadge status={employee.status} />
                 </div>
                 <p className="text-sm font-medium text-muted-foreground">
-                  {employee.designation} · {employee.department}
+                  {employee.designation} ·{" "}
+                  {t(`departmentsMap.${employee.department}`, {
+                    defaultValue: employee.department,
+                  })}
                 </p>
                 <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-muted-foreground">
                   <span className="font-mono font-medium text-foreground">
@@ -159,7 +165,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <Calendar className="size-3.5" />
-                    Joined {formatDate(employee.joiningDate)}
+                    {formatDate(employee.joiningDate)}
                   </span>
                 </div>
               </div>
@@ -168,7 +174,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
             <div className="grid grid-cols-2 gap-4 rounded-xl border border-border/80 bg-muted/30 p-4 sm:grid-cols-3">
               <div>
                 <p className="text-[11px] font-medium text-muted-foreground uppercase">
-                  Annual CTC
+                  {t("employees.salaryCol")}
                 </p>
                 <p className="mt-0.5 text-base font-bold text-foreground tabular-nums">
                   {formatINR(employee.salary)}
@@ -176,7 +182,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
               </div>
               <div>
                 <p className="text-[11px] font-medium text-muted-foreground uppercase">
-                  Employment
+                  {t("employees.employmentType")}
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-foreground">
                   {employee.employmentType}
@@ -184,7 +190,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
               </div>
               <div className="col-span-2 sm:col-span-1">
                 <p className="text-[11px] font-medium text-muted-foreground uppercase">
-                  Manager
+                  {t("employees.reportingManager")}
                 </p>
                 <p className="mt-0.5 truncate text-sm font-semibold text-foreground">
                   {employee.manager}
@@ -197,48 +203,55 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
 
       <Tabs defaultValue="overview" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="overview">Profile & Employment</TabsTrigger>
-          <TabsTrigger value="attendance">
-            Attendance ({empAttendance.length})
+          <TabsTrigger value="overview">
+            {t("employees.tabOverview")}
           </TabsTrigger>
-          <TabsTrigger value="leaves">Leaves ({empLeaves.length})</TabsTrigger>
-          <TabsTrigger value="payroll">Payroll & Performance</TabsTrigger>
+          <TabsTrigger value="attendance">
+            {t("employees.tabAttendance", { count: empAttendance.length })}
+          </TabsTrigger>
+          <TabsTrigger value="leaves">
+            {t("employees.tabLeaves", { count: empLeaves.length })}
+          </TabsTrigger>
+          <TabsTrigger value="payroll">{t("employees.tabPayroll")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <Card className="border-border/80 bg-card shadow-xs">
               <CardHeader>
-                <CardTitle className="text-base">Personal Information</CardTitle>
+                <CardTitle className="text-base">
+                  {t("employees.personalInfo")}
+                </CardTitle>
                 <CardDescription>
-                  Verified identity and contact details
+                  {t("employees.personalInfoDesc")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex items-center justify-between py-1">
                   <span className="inline-flex items-center gap-2 text-muted-foreground">
-                    <Mail className="size-4" /> Email
+                    <Mail className="size-4" /> {t("employees.corporateEmail")}
                   </span>
                   <span className="font-medium">{employee.email}</span>
                 </div>
                 <Separator />
                 <div className="flex items-center justify-between py-1">
                   <span className="inline-flex items-center gap-2 text-muted-foreground">
-                    <Phone className="size-4" /> Phone
+                    <Phone className="size-4" /> {t("employees.phoneNumber")}
                   </span>
                   <span className="font-medium">{employee.phone}</span>
                 </div>
                 <Separator />
                 <div className="flex items-center justify-between py-1">
                   <span className="inline-flex items-center gap-2 text-muted-foreground">
-                    <UserCheck className="size-4" /> Gender
+                    <UserCheck className="size-4" /> {t("employees.gender")}
                   </span>
                   <span className="font-medium">{employee.gender}</span>
                 </div>
                 <Separator />
                 <div className="flex items-center justify-between py-1">
                   <span className="inline-flex items-center gap-2 text-muted-foreground">
-                    <Calendar className="size-4" /> Date of Birth
+                    <Calendar className="size-4" />{" "}
+                    {t("employees.dateOfBirth")}
                   </span>
                   <span className="font-medium">
                     {formatDate(employee.dateOfBirth)}
@@ -249,29 +262,36 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
 
             <Card className="border-border/80 bg-card shadow-xs">
               <CardHeader>
-                <CardTitle className="text-base">Employment Summary</CardTitle>
+                <CardTitle className="text-base">
+                  {t("employees.employmentSummary")}
+                </CardTitle>
                 <CardDescription>
-                  Department placement & compensation breakdown
+                  {t("employees.employmentSummaryDesc")}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3 text-sm">
                 <div className="flex items-center justify-between py-1">
                   <span className="inline-flex items-center gap-2 text-muted-foreground">
-                    <Building2 className="size-4" /> Department
+                    <Building2 className="size-4" /> {t("common.department")}
                   </span>
-                  <span className="font-medium">{employee.department}</span>
+                  <span className="font-medium">
+                    {t(`departmentsMap.${employee.department}`, {
+                      defaultValue: employee.department,
+                    })}
+                  </span>
                 </div>
                 <Separator />
                 <div className="flex items-center justify-between py-1">
                   <span className="inline-flex items-center gap-2 text-muted-foreground">
-                    <MapPin className="size-4" /> Office Hub
+                    <MapPin className="size-4" /> {t("employees.officeHub")}
                   </span>
                   <span className="font-medium">{employee.location}</span>
                 </div>
                 <Separator />
                 <div className="flex items-center justify-between py-1">
                   <span className="inline-flex items-center gap-2 text-muted-foreground">
-                    <CreditCard className="size-4" /> Monthly Gross
+                    <CreditCard className="size-4" />{" "}
+                    {t("employees.monthlyGross")}
                   </span>
                   <span className="font-medium tabular-nums">
                     {formatINR(Math.round(employee.salary / 12))}
@@ -279,7 +299,9 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                 </div>
                 <Separator />
                 <div className="flex items-center justify-between py-1">
-                  <span className="text-muted-foreground">Reporting Manager</span>
+                  <span className="text-muted-foreground">
+                    {t("employees.reportingManager")}
+                  </span>
                   <span className="font-medium">{employee.manager}</span>
                 </div>
               </CardContent>
@@ -290,23 +312,27 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
         <TabsContent value="attendance">
           <Card className="border-border/80 bg-card shadow-xs">
             <CardHeader>
-              <CardTitle className="text-base">Recent Attendance Logs</CardTitle>
+              <CardTitle className="text-base">
+                {t("employees.recentAttendanceLogs")}
+              </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="pl-5">Date</TableHead>
-                    <TableHead>Check In</TableHead>
-                    <TableHead>Check Out</TableHead>
-                    <TableHead>Working Hours</TableHead>
-                    <TableHead className="pr-5 text-right">Status</TableHead>
+                    <TableHead className="ps-5">Date</TableHead>
+                    <TableHead>{t("attendance.checkIn")}</TableHead>
+                    <TableHead>{t("attendance.checkOut")}</TableHead>
+                    <TableHead>{t("attendance.workingHours")}</TableHead>
+                    <TableHead className="pe-5 text-end">
+                      {t("common.status")}
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {empAttendance.map((rec) => (
                     <TableRow key={rec.id}>
-                      <TableCell className="pl-5 font-medium">
+                      <TableCell className="ps-5 font-medium">
                         {formatDate(rec.date)}
                       </TableCell>
                       <TableCell>{rec.checkIn ?? "—"}</TableCell>
@@ -314,7 +340,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                       <TableCell className="tabular-nums">
                         {rec.workingHours}
                       </TableCell>
-                      <TableCell className="pr-5 text-right">
+                      <TableCell className="pe-5 text-end">
                         <StatusBadge status={rec.status} />
                       </TableCell>
                     </TableRow>
@@ -328,28 +354,32 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
         <TabsContent value="leaves">
           <Card className="border-border/80 bg-card shadow-xs">
             <CardHeader>
-              <CardTitle className="text-base">Leave History</CardTitle>
+              <CardTitle className="text-base">
+                {t("employees.leaveHistory")}
+              </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               {empLeaves.length === 0 ? (
-                <p className="p-6 text-sm text-muted-foreground">
-                  No leave requests recorded for {employee.fullName}.
-                </p>
+                <p className="p-6 text-sm text-muted-foreground">—</p>
               ) : (
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="pl-5">Leave Type</TableHead>
-                      <TableHead>Duration</TableHead>
-                      <TableHead>Days</TableHead>
-                      <TableHead>Reason</TableHead>
-                      <TableHead className="pr-5 text-right">Status</TableHead>
+                      <TableHead className="ps-5">
+                        {t("leaves.leaveType")}
+                      </TableHead>
+                      <TableHead>{t("leaves.period")}</TableHead>
+                      <TableHead>{t("leaves.days")}</TableHead>
+                      <TableHead>{t("leaves.reason")}</TableHead>
+                      <TableHead className="pe-5 text-end">
+                        {t("common.status")}
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {empLeaves.map((l) => (
                       <TableRow key={l.id}>
-                        <TableCell className="pl-5 font-medium">
+                        <TableCell className="ps-5 font-medium">
                           {l.leaveType}
                         </TableCell>
                         <TableCell className="text-sm text-muted-foreground">
@@ -359,7 +389,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                         <TableCell className="max-w-xs truncate text-muted-foreground">
                           {l.reason}
                         </TableCell>
-                        <TableCell className="pr-5 text-right">
+                        <TableCell className="pe-5 text-end">
                           <StatusBadge status={l.status} />
                         </TableCell>
                       </TableRow>
@@ -375,27 +405,31 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card className="border-border/80 bg-card shadow-xs">
               <CardHeader>
-                <CardTitle className="text-base">Recent Payslips</CardTitle>
+                <CardTitle className="text-base">
+                  {t("employees.recentPayslips")}
+                </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="pl-5">Month</TableHead>
-                      <TableHead>Net Salary</TableHead>
-                      <TableHead className="pr-5 text-right">Status</TableHead>
+                      <TableHead className="ps-5">Month</TableHead>
+                      <TableHead>{t("payroll.netSalary")}</TableHead>
+                      <TableHead className="pe-5 text-end">
+                        {t("common.status")}
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {empPayroll.map((pay) => (
                       <TableRow key={pay.id}>
-                        <TableCell className="pl-5 font-medium">
+                        <TableCell className="ps-5 font-medium">
                           {pay.month}
                         </TableCell>
                         <TableCell className="font-semibold tabular-nums">
                           {formatINR(pay.netSalary)}
                         </TableCell>
-                        <TableCell className="pr-5 text-right">
+                        <TableCell className="pe-5 text-end">
                           <StatusBadge status={pay.paymentStatus} />
                         </TableCell>
                       </TableRow>
@@ -407,7 +441,9 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
 
             <Card className="border-border/80 bg-card shadow-xs">
               <CardHeader>
-                <CardTitle className="text-base">Performance Appraisal</CardTitle>
+                <CardTitle className="text-base">
+                  {t("employees.performanceAppraisal")}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 {empPerf ? (
@@ -418,7 +454,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                           {empPerf.score}/100
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          Last reviewed {formatDate(empPerf.lastReviewDate)}
+                          {formatDate(empPerf.lastReviewDate)}
                         </p>
                       </div>
                       <StatusBadge status={empPerf.rating} />
@@ -429,9 +465,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
                     </p>
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground">
-                    Upcoming appraisal cycle scheduled for Q1 2027.
-                  </p>
+                  <p className="text-sm text-muted-foreground">—</p>
                 )}
               </CardContent>
             </Card>
@@ -448,16 +482,20 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
       <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Employee Record</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("employees.deleteDialogTitle")}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to permanently remove {employee.fullName} (
-              {employee.id})?
+              {t("employees.deleteDialogDesc", {
+                name: employee.fullName,
+                id: employee.id,
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction variant="destructive" onClick={handleDelete}>
-              Delete
+              {t("common.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

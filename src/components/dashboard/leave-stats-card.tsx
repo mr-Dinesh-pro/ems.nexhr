@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock3, XCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -17,6 +18,7 @@ interface LeaveStatsCardProps {
 }
 
 export function LeaveStatsCard({ leaves }: LeaveStatsCardProps) {
+  const { t } = useTranslation();
   const approved = leaves.filter((l) => l.status === "Approved").length;
   const pending = leaves.filter((l) => l.status === "Pending").length;
   const rejected = leaves.filter((l) => l.status === "Rejected").length;
@@ -24,7 +26,7 @@ export function LeaveStatsCard({ leaves }: LeaveStatsCardProps) {
 
   const rows = [
     {
-      label: "Approved Leaves",
+      label: t("dashboard.approvedLeaves"),
       count: approved,
       pct: Math.round((approved / total) * 100),
       icon: CheckCircle2,
@@ -32,7 +34,7 @@ export function LeaveStatsCard({ leaves }: LeaveStatsCardProps) {
       bar: "bg-emerald-500",
     },
     {
-      label: "Pending Requests",
+      label: t("dashboard.pendingRequests"),
       count: pending,
       pct: Math.round((pending / total) * 100),
       icon: Clock3,
@@ -40,7 +42,7 @@ export function LeaveStatsCard({ leaves }: LeaveStatsCardProps) {
       bar: "bg-amber-500",
     },
     {
-      label: "Rejected Requests",
+      label: t("dashboard.rejectedRequests"),
       count: rejected,
       pct: Math.round((rejected / total) * 100),
       icon: XCircle,
@@ -54,16 +56,16 @@ export function LeaveStatsCard({ leaves }: LeaveStatsCardProps) {
       <CardHeader className="flex flex-row items-start justify-between gap-2 pb-2">
         <div>
           <CardTitle className="text-base font-semibold">
-            Leave Statistics
+            {t("dashboard.leaveStatistics")}
           </CardTitle>
           <CardDescription>
-            Current leave cycle request outcomes ({leaves.length} total)
+            {t("dashboard.leaveStatisticsDesc", { count: leaves.length })}
           </CardDescription>
         </div>
         <Button variant="ghost" size="xs" asChild>
           <Link href="/leaves">
-            Manage
-            <ArrowRight className="ml-1 size-3.5" />
+            {t("dashboard.manage")}
+            <ArrowRight className="ms-1 size-3.5 rtl:rotate-180" />
           </Link>
         </Button>
       </CardHeader>

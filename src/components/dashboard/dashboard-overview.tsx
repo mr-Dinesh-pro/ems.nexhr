@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Briefcase, CalendarOff, Plus, UserCheck, Users } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { AttendanceChart } from "@/components/dashboard/attendance-chart";
 import { DepartmentChart } from "@/components/dashboard/department-chart";
 import { EmployeeGrowthChart } from "@/components/dashboard/employee-growth-chart";
@@ -15,10 +16,12 @@ import { TODAY_ISO } from "@/lib/constants";
 import { useHRStore } from "@/store/use-hr-store";
 
 export function DashboardOverview() {
+  const { t } = useTranslation();
   const employees = useHRStore((s) => s.employees);
   const attendance = useHRStore((s) => s.attendance);
   const leaves = useHRStore((s) => s.leaves);
   const jobs = useHRStore((s) => s.jobs);
+  const departments = useHRStore((s) => s.departments);
   const activities = useHRStore((s) => s.activities);
 
   const totalEmployees = employees.length;
@@ -38,17 +41,17 @@ export function DashboardOverview() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Executive Overview"
-        description="Real-time workforce metrics, attendance health, and people operations."
+        title={t("dashboard.title")}
+        description={t("dashboard.description")}
         actions={
           <>
             <Button variant="outline" size="sm" asChild>
-              <Link href="/attendance">Mark Attendance</Link>
+              <Link href="/attendance">{t("dashboard.markAttendance")}</Link>
             </Button>
             <Button size="sm" asChild>
               <Link href="/employees?action=add">
-                <Plus className="mr-1.5 size-4" />
-                Add Employee
+                <Plus className="me-1.5 size-4" />
+                {t("dashboard.addEmployee")}
               </Link>
             </Button>
           </>
@@ -58,31 +61,31 @@ export function DashboardOverview() {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          title="Total Employees"
+          title={t("dashboard.totalEmployees")}
           value={totalEmployees}
           change="+4.2%"
           trend="up"
-          comparisonText="vs. previous month"
+          comparisonText={t("common.vsPreviousMonth")}
           icon={Users}
           accentColor="indigo"
           progressValue={86}
         />
         <StatCard
-          title="Present Today"
+          title={t("dashboard.presentToday")}
           value={presentToday}
           change="+1.8%"
           trend="up"
-          comparisonText={`${attendancePct}% attendance rate`}
+          comparisonText={`${attendancePct}${t("dashboard.attendanceRateSuffix")}`}
           icon={UserCheck}
           accentColor="emerald"
           progressValue={attendancePct}
         />
         <StatCard
-          title="On Leave"
+          title={t("dashboard.onLeave")}
           value={onLeaveToday}
           change="-5.3%"
           trend="down"
-          comparisonText="vs. previous month"
+          comparisonText={t("common.vsPreviousMonth")}
           icon={CalendarOff}
           accentColor="amber"
           progressValue={
@@ -90,11 +93,13 @@ export function DashboardOverview() {
           }
         />
         <StatCard
-          title="Open Positions"
+          title={t("dashboard.openPositions")}
           value={openPositions}
-          change="+2 roles"
+          change="+2"
           trend="up"
-          comparisonText="across 6 departments"
+          comparisonText={t("dashboard.acrossDepartments", {
+            count: departments.length,
+          })}
           icon={Briefcase}
           accentColor="violet"
           progressValue={68}

@@ -7,6 +7,7 @@ import {
   UserCheck,
   UserPlus,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
   Card,
   CardContent,
@@ -51,22 +52,24 @@ interface RecentActivityProps {
 }
 
 export function RecentActivity({ activities }: RecentActivityProps) {
+  const { t } = useTranslation();
+
   return (
     <Card className="border-border/80 bg-card shadow-xs">
       <CardHeader className="pb-3">
         <CardTitle className="text-base font-semibold">
-          Recent Activities
+          {t("dashboard.recentActivities")}
         </CardTitle>
-        <CardDescription>Live People Operations audit timeline</CardDescription>
+        <CardDescription>{t("dashboard.recentActivitiesDesc")}</CardDescription>
       </CardHeader>
 
       <CardContent>
-        <div className="relative space-y-5 before:absolute before:top-2 before:bottom-2 before:left-4 before:w-px before:bg-border">
+        <div className="relative space-y-5 before:absolute before:top-2 before:bottom-2 before:start-4 before:w-px before:bg-border">
           {activities.slice(0, 6).map((item) => {
             const meta = ACTIVITY_META[item.type];
             const Icon = meta.icon;
             return (
-              <div key={item.id} className="relative flex gap-3.5 pl-1">
+              <div key={item.id} className="relative flex gap-3.5 ps-1">
                 <div
                   className={`relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full ring-4 ring-card ${meta.badge}`}
                 >
@@ -85,7 +88,7 @@ export function RecentActivity({ activities }: RecentActivityProps) {
                     {item.description}
                   </p>
                   <p className="text-[11px] font-medium text-muted-foreground/80">
-                    By {item.actor}
+                    {t("dashboard.byActor", { actor: item.actor })}
                   </p>
                 </div>
               </div>

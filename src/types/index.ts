@@ -1,3 +1,5 @@
+export type Locale = "en" | "ar";
+
 export type DepartmentName =
   | "Engineering"
   | "Marketing"

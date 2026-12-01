@@ -12,6 +12,7 @@ import {
   Search,
   Wallet,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { PageHeader } from "@/components/shared/page-header";
@@ -55,6 +56,7 @@ import { useHRStore } from "@/store/use-hr-store";
 import { PayrollRecord } from "@/types";
 
 export function PayrollClient() {
+  const { t } = useTranslation();
   const departments = useHRStore((s) => s.departments);
   const markPayrollPaid = useHRStore((s) => s.markPayrollPaid);
   const processMonthPayroll = useHRStore((s) => s.processMonthPayroll);
@@ -139,25 +141,25 @@ export function PayrollClient() {
 
   const summaryCards = [
     {
-      label: "Total Monthly Payroll",
+      label: t("payroll.totalMonthlyPayroll"),
       value: formatCompactINR(totalPayroll),
       icon: Wallet,
       tone: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400",
     },
     {
-      label: "Average Net Salary",
+      label: t("payroll.averageNetSalary"),
       value: formatINR(avgSalary),
       icon: IndianRupee,
       tone: "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400",
     },
     {
-      label: "Employees Processed",
+      label: t("payroll.employeesProcessed"),
       value: processedCount,
       icon: CheckCircle2,
       tone: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
     },
     {
-      label: "Pending Payments",
+      label: t("payroll.pendingPayments"),
       value: pendingCount,
       icon: Clock3,
       tone: "bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400",
@@ -167,13 +169,13 @@ export function PayrollClient() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Payroll Management"
-        description={`Monthly salary disbursements, statutory deductions, and digital payslips (${monthLabel}).`}
+        title={t("payroll.title")}
+        description={t("payroll.description", { month: monthLabel })}
         actions={
           <>
             <Button variant="outline" size="sm" onClick={handleExportCSV}>
-              <Download className="mr-1.5 size-4" />
-              Download CSV
+              <Download className="me-1.5 size-4" />
+              {t("payroll.downloadCsv")}
             </Button>
             {pendingCount > 0 && (
               <Button
@@ -185,8 +187,8 @@ export function PayrollClient() {
                   );
                 }}
               >
-                <CheckCircle2 className="mr-1.5 size-4" />
-                Disburse Pending ({pendingCount})
+                <CheckCircle2 className="me-1.5 size-4" />
+                {t("payroll.disbursePending", { count: pendingCount })}
               </Button>
             )}
           </>
@@ -244,15 +246,15 @@ export function PayrollClient() {
               </Select>
 
               <div className="relative w-full sm:w-64">
-                <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value);
                     setPage(1);
                   }}
-                  placeholder="Search employee or ID..."
-                  className="pl-8"
+                  placeholder={t("payroll.searchPlaceholder")}
+                  className="ps-8"
                 />
               </div>
             </div>
@@ -266,13 +268,15 @@ export function PayrollClient() {
                 }}
               >
                 <SelectTrigger className="w-44">
-                  <SelectValue placeholder="All Departments" />
+                  <SelectValue placeholder={t("common.allDepartments")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Departments</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allDepartments")}
+                  </SelectItem>
                   {departments.map((d) => (
                     <SelectItem key={d.id} value={d.name}>
-                      {d.name}
+                      {t(`departmentsMap.${d.name}`, { defaultValue: d.name })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -286,13 +290,19 @@ export function PayrollClient() {
                 }}
               >
                 <SelectTrigger className="w-36">
-                  <SelectValue placeholder="All Statuses" />
+                  <SelectValue placeholder={t("common.allStatuses")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Statuses</SelectItem>
-                  <SelectItem value="Paid">Paid</SelectItem>
-                  <SelectItem value="Processing">Processing</SelectItem>
-                  <SelectItem value="Pending">Pending</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allStatuses")}
+                  </SelectItem>
+                  <SelectItem value="Paid">{t("statuses.Paid")}</SelectItem>
+                  <SelectItem value="Processing">
+                    {t("statuses.Processing")}
+                  </SelectItem>
+                  <SelectItem value="Pending">
+                    {t("statuses.Pending")}
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -306,15 +316,17 @@ export function PayrollClient() {
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="pl-5">Employee</TableHead>
-                  <TableHead>Employee ID</TableHead>
-                  <TableHead>Department</TableHead>
-                  <TableHead>Basic Salary</TableHead>
-                  <TableHead>Allowances</TableHead>
-                  <TableHead>Deductions</TableHead>
-                  <TableHead>Net Salary</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="pr-5 text-right">Action</TableHead>
+                  <TableHead className="ps-5">{t("common.employee")}</TableHead>
+                  <TableHead>{t("common.employeeId")}</TableHead>
+                  <TableHead>{t("common.department")}</TableHead>
+                  <TableHead>{t("payroll.basicSalary")}</TableHead>
+                  <TableHead>{t("payroll.allowances")}</TableHead>
+                  <TableHead>{t("payroll.deductions")}</TableHead>
+                  <TableHead>{t("payroll.netSalary")}</TableHead>
+                  <TableHead>{t("common.status")}</TableHead>
+                  <TableHead className="pe-5 text-end">
+                    {t("payroll.action")}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -323,7 +335,7 @@ export function PayrollClient() {
                     key={rec.id}
                     className="transition-colors hover:bg-muted/40"
                   >
-                    <TableCell className="pl-5">
+                    <TableCell className="ps-5">
                       <div className="flex items-center gap-2.5">
                         <EmployeeAvatar name={rec.employeeName} size="sm" />
                         <div>
@@ -339,7 +351,11 @@ export function PayrollClient() {
                     <TableCell className="font-mono text-xs text-muted-foreground">
                       {rec.employeeId}
                     </TableCell>
-                    <TableCell className="text-sm">{rec.department}</TableCell>
+                    <TableCell className="text-sm">
+                      {t(`departmentsMap.${rec.department}`, {
+                        defaultValue: rec.department,
+                      })}
+                    </TableCell>
                     <TableCell className="text-sm tabular-nums">
                       {formatINR(rec.basicSalary)}
                     </TableCell>
@@ -355,15 +371,15 @@ export function PayrollClient() {
                     <TableCell>
                       <StatusBadge status={rec.paymentStatus} />
                     </TableCell>
-                    <TableCell className="pr-5 text-right">
+                    <TableCell className="pe-5 text-end">
                       <div className="flex items-center justify-end gap-1.5">
                         <Button
                           variant="outline"
                           size="xs"
                           onClick={() => setPayslipTarget(rec)}
                         >
-                          <FileText className="mr-1 size-3.5" />
-                          Payslip
+                          <FileText className="me-1 size-3.5" />
+                          {t("payroll.payslip")}
                         </Button>
                         {rec.paymentStatus !== "Paid" && (
                           <Button
@@ -375,7 +391,7 @@ export function PayrollClient() {
                               );
                             }}
                           >
-                            Pay
+                            {t("payroll.pay")}
                           </Button>
                         )}
                       </div>
@@ -388,9 +404,9 @@ export function PayrollClient() {
 
           <div className="flex flex-col items-center justify-between gap-3 border-t border-border px-5 py-3.5 text-xs text-muted-foreground sm:flex-row">
             <p className="tabular-nums">
-              Showing {(safePage - 1) * pageSize + 1}–
-              {Math.min(safePage * pageSize, filtered.length)} of{" "}
-              {filtered.length} payroll records
+              {t("common.showing")} {(safePage - 1) * pageSize + 1}–
+              {Math.min(safePage * pageSize, filtered.length)} {t("common.of")}{" "}
+              {filtered.length} {t("payroll.payrollRecords")}
             </p>
             <div className="flex items-center gap-2">
               <Button
@@ -399,11 +415,11 @@ export function PayrollClient() {
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                <ChevronLeft className="mr-1 size-4" />
-                Prev
+                <ChevronLeft className="me-1 size-4 rtl:rotate-180" />
+                {t("common.prevShort")}
               </Button>
               <span className="px-2 font-medium text-foreground tabular-nums">
-                Page {safePage} of {totalPages}
+                {t("common.page")} {safePage} {t("common.of")} {totalPages}
               </span>
               <Button
                 variant="outline"
@@ -411,8 +427,8 @@ export function PayrollClient() {
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               >
-                Next
-                <ChevronRight className="ml-1 size-4" />
+                {t("common.next")}
+                <ChevronRight className="ms-1 size-4 rtl:rotate-180" />
               </Button>
             </div>
           </div>
@@ -427,9 +443,11 @@ export function PayrollClient() {
       >
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Salary Payslip — {monthLabel}</DialogTitle>
+            <DialogTitle>
+              {t("payroll.payslipTitle", { month: monthLabel })}
+            </DialogTitle>
             <DialogDescription>
-              NEXHR Technologies Pvt. Ltd. · Digital Earnings Statement
+              {t("payroll.payslipSubtitle")}
             </DialogDescription>
           </DialogHeader>
 
@@ -452,14 +470,16 @@ export function PayrollClient() {
 
               <div className="space-y-2 rounded-xl border border-border p-4">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Basic Salary</span>
+                  <span className="text-muted-foreground">
+                    {t("payroll.basicSalary")}
+                  </span>
                   <span className="font-medium tabular-nums">
                     {formatINR(payslipTarget.basicSalary)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">
-                    HRA & Special Allowances
+                    {t("payroll.hraAllowances")}
                   </span>
                   <span className="font-medium text-emerald-600 dark:text-emerald-400 tabular-nums">
                     +{formatINR(payslipTarget.allowances)}
@@ -467,7 +487,7 @@ export function PayrollClient() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">
-                    PF, TDS & Professional Tax
+                    {t("payroll.pfTds")}
                   </span>
                   <span className="font-medium text-rose-600 dark:text-rose-400 tabular-nums">
                     -{formatINR(payslipTarget.deductions)}
@@ -475,7 +495,7 @@ export function PayrollClient() {
                 </div>
                 <Separator className="my-2" />
                 <div className="flex justify-between text-base font-bold">
-                  <span>Net Payable</span>
+                  <span>{t("payroll.netPayable")}</span>
                   <span className="text-primary tabular-nums">
                     {formatINR(payslipTarget.netSalary)}
                   </span>
@@ -484,7 +504,9 @@ export function PayrollClient() {
 
               {payslipTarget.paidOn && (
                 <p className="text-xs text-muted-foreground">
-                  Disbursed via NEFT on {formatDate(payslipTarget.paidOn)}.
+                  {t("payroll.disbursedOn", {
+                    date: formatDate(payslipTarget.paidOn),
+                  })}
                 </p>
               )}
             </div>
@@ -523,10 +545,12 @@ export function PayrollClient() {
                 toast.success("Downloaded individual payslip CSV");
               }}
             >
-              <Download className="mr-1.5 size-4" />
-              Download Payslip
+              <Download className="me-1.5 size-4" />
+              {t("payroll.downloadPayslip")}
             </Button>
-            <Button onClick={() => setPayslipTarget(null)}>Close</Button>
+            <Button onClick={() => setPayslipTarget(null)}>
+              {t("common.close")}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

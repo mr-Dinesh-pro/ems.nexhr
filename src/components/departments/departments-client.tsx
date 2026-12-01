@@ -16,6 +16,7 @@ import {
   Users,
 } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { PageHeader } from "@/components/shared/page-header";
@@ -74,8 +75,10 @@ import { useHRStore } from "@/store/use-hr-store";
 import { Department } from "@/types";
 
 export function DepartmentsClient() {
+  const { t } = useTranslation();
   const departments = useHRStore((s) => s.departments);
   const employees = useHRStore((s) => s.employees);
+  const locale = useHRStore((s) => s.locale);
   const addDepartment = useHRStore((s) => s.addDepartment);
   const updateDepartment = useHRStore((s) => s.updateDepartment);
   const deleteDepartment = useHRStore((s) => s.deleteDepartment);
@@ -167,8 +170,12 @@ export function DepartmentsClient() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Departments"
-        description={`${departments.length} departments · ${formatCompactINR(totalBudget)} annual operating budget · ${totalProjects} active initiatives.`}
+        title={t("departments.title")}
+        description={t("departments.description", {
+          count: departments.length,
+          budget: formatCompactINR(totalBudget),
+          projects: totalProjects,
+        })}
         actions={
           <Button
             size="sm"
@@ -177,19 +184,19 @@ export function DepartmentsClient() {
               setFormOpen(true);
             }}
           >
-            <Plus className="mr-1.5 size-4" />
-            Add Department
+            <Plus className="me-1.5 size-4" />
+            {t("departments.addDepartment")}
           </Button>
         }
       />
 
       <div className="relative max-w-sm">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search departments or heads..."
-          className="bg-card pl-8"
+          placeholder={t("departments.searchPlaceholder")}
+          className="bg-card ps-8"
         />
       </div>
 
@@ -199,6 +206,9 @@ export function DepartmentsClient() {
             (e) => e.department === dept.name
           );
           const color = DEPARTMENT_COLORS[dept.name] ?? "#4f46e5";
+          const deptLabel = t(`departmentsMap.${dept.name}`, {
+            defaultValue: dept.name,
+          });
 
           return (
             <Card
@@ -215,11 +225,11 @@ export function DepartmentsClient() {
                   </div>
                   <div>
                     <CardTitle className="text-base font-semibold">
-                      {dept.name}
+                      {deptLabel}
                     </CardTitle>
                     <CardDescription className="mt-0.5 inline-flex items-center gap-1 text-xs">
                       <MapPin className="size-3" />
-                      {dept.location} Hub
+                      {t("departments.hub", { location: dept.location })}
                     </CardDescription>
                   </div>
                 </div>
@@ -237,7 +247,7 @@ export function DepartmentsClient() {
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onClick={() => setViewingDept(dept)}>
                       <Users className="size-4" />
-                      View Employees
+                      {t("departments.viewEmployees")}
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       onClick={() => {
@@ -246,7 +256,7 @@ export function DepartmentsClient() {
                       }}
                     >
                       <Pencil className="size-4" />
-                      Edit Department
+                      {t("departments.editDepartment")}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
@@ -254,7 +264,7 @@ export function DepartmentsClient() {
                       onClick={() => setDeleteTarget(dept)}
                     >
                       <Trash2 className="size-4" />
-                      Delete Department
+                      {t("departments.deleteDepartment")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -269,7 +279,7 @@ export function DepartmentsClient() {
                   <EmployeeAvatar name={dept.headName} size="sm" />
                   <div className="min-w-0 flex-1">
                     <p className="text-[11px] font-medium text-muted-foreground">
-                      Department Head
+                      {t("departments.departmentHead")}
                     </p>
                     <p className="truncate text-xs font-semibold text-foreground">
                       {dept.headName}
@@ -281,7 +291,7 @@ export function DepartmentsClient() {
                   <div className="rounded-lg bg-muted/40 p-2.5">
                     <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
                       <Users className="size-3" />
-                      Staff
+                      {t("departments.staff")}
                     </div>
                     <p className="mt-1 text-base font-bold tabular-nums">
                       {deptEmployees.length}
@@ -291,7 +301,7 @@ export function DepartmentsClient() {
                   <div className="rounded-lg bg-muted/40 p-2.5">
                     <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
                       <IndianRupee className="size-3" />
-                      Budget
+                      {t("departments.budget")}
                     </div>
                     <p className="mt-1 text-sm font-bold tabular-nums">
                       {formatCompactINR(dept.budget)}
@@ -301,7 +311,7 @@ export function DepartmentsClient() {
                   <div className="rounded-lg bg-muted/40 p-2.5">
                     <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
                       <FolderKanban className="size-3" />
-                      Projects
+                      {t("departments.projects")}
                     </div>
                     <p className="mt-1 text-base font-bold tabular-nums">
                       {dept.activeProjects}
@@ -317,7 +327,9 @@ export function DepartmentsClient() {
                   className="w-full justify-between text-xs"
                   onClick={() => setViewingDept(dept)}
                 >
-                  <span>View {deptEmployees.length} team members</span>
+                  <span>
+                    {t("departments.viewTeam", { count: deptEmployees.length })}
+                  </span>
                   <Users className="size-3.5 text-muted-foreground" />
                 </Button>
               </CardFooter>
@@ -326,7 +338,6 @@ export function DepartmentsClient() {
         })}
       </div>
 
-      {/* Add / Edit Department Dialog */}
       <Dialog
         open={formOpen}
         onOpenChange={(open) => {
@@ -337,18 +348,17 @@ export function DepartmentsClient() {
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
             <DialogTitle>
-              {editingDept ? "Edit Department" : "Add New Department"}
+              {editingDept
+                ? t("departments.dialogEditTitle")
+                : t("departments.dialogAddTitle")}
             </DialogTitle>
-            <DialogDescription>
-              Configure department leadership, annual budget, and active
-              initiatives.
-            </DialogDescription>
+            <DialogDescription>{t("departments.dialogDesc")}</DialogDescription>
           </DialogHeader>
 
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="dept-name">Department Name</Label>
+                <Label htmlFor="dept-name">{t("departments.deptName")}</Label>
                 <Input
                   id="dept-name"
                   {...form.register("name")}
@@ -362,7 +372,9 @@ export function DepartmentsClient() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="dept-location">Primary Location</Label>
+                <Label htmlFor="dept-location">
+                  {t("departments.primaryLocation")}
+                </Label>
                 <Input
                   id="dept-location"
                   {...form.register("location")}
@@ -371,7 +383,9 @@ export function DepartmentsClient() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="dept-head">Department Head</Label>
+                <Label htmlFor="dept-head">
+                  {t("departments.departmentHead")}
+                </Label>
                 <Input
                   id="dept-head"
                   {...form.register("headName")}
@@ -385,12 +399,16 @@ export function DepartmentsClient() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="dept-head-id">Head Employee ID</Label>
+                <Label htmlFor="dept-head-id">
+                  {t("departments.headEmployeeId")}
+                </Label>
                 <Input id="dept-head-id" {...form.register("headId")} />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="dept-budget">Annual Budget (INR ₹)</Label>
+                <Label htmlFor="dept-budget">
+                  {t("departments.annualBudget")}
+                </Label>
                 <Input
                   id="dept-budget"
                   type="number"
@@ -405,7 +423,9 @@ export function DepartmentsClient() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="dept-projects">Active Projects</Label>
+                <Label htmlFor="dept-projects">
+                  {t("departments.activeProjects")}
+                </Label>
                 <Input
                   id="dept-projects"
                   type="number"
@@ -415,12 +435,13 @@ export function DepartmentsClient() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="dept-desc">Description</Label>
+              <Label htmlFor="dept-desc">
+                {t("departments.descriptionLabel")}
+              </Label>
               <Textarea
                 id="dept-desc"
                 rows={3}
                 {...form.register("description")}
-                placeholder="Brief summary of department scope and responsibilities..."
               />
               {form.formState.errors.description && (
                 <p className="text-xs text-destructive">
@@ -435,36 +456,44 @@ export function DepartmentsClient() {
                 variant="outline"
                 onClick={() => setFormOpen(false)}
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
               <Button type="submit">
-                {editingDept ? "Save Changes" : "Create Department"}
+                {editingDept
+                  ? t("common.saveChanges")
+                  : t("departments.createDepartment")}
               </Button>
             </DialogFooter>
           </form>
         </DialogContent>
       </Dialog>
 
-      {/* View Department Employees Sheet */}
       <Sheet
         open={Boolean(viewingDept)}
         onOpenChange={(open) => {
           if (!open) setViewingDept(null);
         }}
       >
-        <SheetContent side="right" className="flex w-full flex-col p-0 sm:max-w-lg">
+        <SheetContent
+          side={locale === "ar" ? "left" : "right"}
+          className="flex w-full flex-col p-0 sm:max-w-lg"
+        >
           <SheetHeader className="border-b border-border px-6 py-4">
-            <SheetTitle>{viewingDept?.name} Team</SheetTitle>
+            <SheetTitle>
+              {t("departments.teamTitle", { name: viewingDept?.name ?? "" })}
+            </SheetTitle>
             <SheetDescription>
-              {viewingEmployees.length} employees · Led by{" "}
-              {viewingDept?.headName}
+              {t("departments.teamDesc", {
+                count: viewingEmployees.length,
+                head: viewingDept?.headName ?? "",
+              })}
             </SheetDescription>
           </SheetHeader>
 
           <div className="flex-1 divide-y divide-border overflow-y-auto px-6 py-2">
             {viewingEmployees.length === 0 ? (
               <p className="py-10 text-center text-sm text-muted-foreground">
-                No employees assigned to this department yet.
+                {t("departments.noTeamMembers")}
               </p>
             ) : (
               viewingEmployees.map((emp) => (
@@ -492,7 +521,6 @@ export function DepartmentsClient() {
         </SheetContent>
       </Sheet>
 
-      {/* Delete Confirmation */}
       <AlertDialog
         open={Boolean(deleteTarget)}
         onOpenChange={(open) => {
@@ -501,18 +529,17 @@ export function DepartmentsClient() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Department</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("departments.deleteDepartment")}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove{" "}
-              <span className="font-semibold text-foreground">
-                {deleteTarget?.name}
-              </span>
-              ? Employees currently assigned to this department will remain in
-              the directory.
+              {t("departments.deleteConfirmDesc", {
+                name: deleteTarget?.name ?? "",
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {
@@ -523,7 +550,7 @@ export function DepartmentsClient() {
                 }
               }}
             >
-              Delete
+              {t("common.delete")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

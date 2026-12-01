@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { PageHeader } from "@/components/shared/page-header";
@@ -67,6 +68,7 @@ import { useHRStore } from "@/store/use-hr-store";
 import { LeaveRequest, LeaveStatus } from "@/types";
 
 export function LeavesClient() {
+  const { t } = useTranslation();
   const employees = useHRStore((s) => s.employees);
   const { data: leaves } = useLeavesQuery();
   const { createLeave, reviewLeave } = useLeaveMutations();
@@ -160,25 +162,25 @@ export function LeavesClient() {
 
   const summary = [
     {
-      label: "Total Requests",
+      label: t("leaves.totalRequests"),
       value: totalRequests,
       icon: CalendarOff,
       tone: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400",
     },
     {
-      label: "Pending Requests",
+      label: t("leaves.pendingRequests"),
       value: pendingCount,
       icon: Clock3,
       tone: "bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400",
     },
     {
-      label: "Approved Requests",
+      label: t("leaves.approvedRequests"),
       value: approvedCount,
       icon: CalendarCheck,
       tone: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
     },
     {
-      label: "Rejected Requests",
+      label: t("leaves.rejectedRequests"),
       value: rejectedCount,
       icon: X,
       tone: "bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400",
@@ -188,12 +190,12 @@ export function LeavesClient() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Leave Management"
-        description="Review time-off applications, approve team absences, and monitor balances."
+        title={t("leaves.title")}
+        description={t("leaves.description")}
         actions={
           <Button size="sm" onClick={() => setAddOpen(true)}>
-            <Plus className="mr-1.5 size-4" />
-            Add Leave Request
+            <Plus className="me-1.5 size-4" />
+            {t("leaves.addRequest")}
           </Button>
         }
       />
@@ -227,12 +229,12 @@ export function LeavesClient() {
         <CardContent className="p-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="relative flex-1 md:max-w-sm">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search employee or department..."
-                className="pl-8"
+                placeholder={t("leaves.searchPlaceholder")}
+                className="ps-8"
               />
             </div>
 
@@ -242,13 +244,15 @@ export function LeavesClient() {
                 onValueChange={(val) => setTypeFilter(val ?? "all")}
               >
                 <SelectTrigger className="w-44">
-                  <SelectValue placeholder="All Leave Types" />
+                  <SelectValue placeholder={t("leaves.allLeaveTypes")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Leave Types</SelectItem>
-                  {LEAVE_TYPES.map((t) => (
-                    <SelectItem key={t} value={t}>
-                      {t}
+                  <SelectItem value="all">
+                    {t("leaves.allLeaveTypes")}
+                  </SelectItem>
+                  {LEAVE_TYPES.map((lt) => (
+                    <SelectItem key={lt} value={lt}>
+                      {lt}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -259,13 +263,21 @@ export function LeavesClient() {
                 onValueChange={(val) => setStatusFilter(val ?? "all")}
               >
                 <SelectTrigger className="w-36">
-                  <SelectValue placeholder="All Statuses" />
+                  <SelectValue placeholder={t("common.allStatuses")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Statuses</SelectItem>
-                  <SelectItem value="Pending">Pending</SelectItem>
-                  <SelectItem value="Approved">Approved</SelectItem>
-                  <SelectItem value="Rejected">Rejected</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allStatuses")}
+                  </SelectItem>
+                  <SelectItem value="Pending">
+                    {t("statuses.Pending")}
+                  </SelectItem>
+                  <SelectItem value="Approved">
+                    {t("statuses.Approved")}
+                  </SelectItem>
+                  <SelectItem value="Rejected">
+                    {t("statuses.Rejected")}
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -279,15 +291,17 @@ export function LeavesClient() {
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="pl-5">Employee</TableHead>
-                  <TableHead>Leave Type</TableHead>
-                  <TableHead>Start Date</TableHead>
-                  <TableHead>End Date</TableHead>
-                  <TableHead>Days</TableHead>
-                  <TableHead>Reason</TableHead>
-                  <TableHead>Requested</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="pr-5 text-right">Actions</TableHead>
+                  <TableHead className="ps-5">{t("common.employee")}</TableHead>
+                  <TableHead>{t("leaves.leaveType")}</TableHead>
+                  <TableHead>{t("leaves.startDate")}</TableHead>
+                  <TableHead>{t("leaves.endDate")}</TableHead>
+                  <TableHead>{t("leaves.days")}</TableHead>
+                  <TableHead>{t("leaves.reason")}</TableHead>
+                  <TableHead>{t("leaves.requested")}</TableHead>
+                  <TableHead>{t("common.status")}</TableHead>
+                  <TableHead className="pe-5 text-end">
+                    {t("common.actions")}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -296,7 +310,7 @@ export function LeavesClient() {
                     key={leave.id}
                     className="transition-colors hover:bg-muted/40"
                   >
-                    <TableCell className="pl-5">
+                    <TableCell className="ps-5">
                       <div className="flex items-center gap-2.5">
                         <EmployeeAvatar name={leave.employeeName} size="sm" />
                         <div>
@@ -304,7 +318,9 @@ export function LeavesClient() {
                             {leave.employeeName}
                           </p>
                           <p className="text-xs text-muted-foreground">
-                            {leave.department}
+                            {t(`departmentsMap.${leave.department}`, {
+                              defaultValue: leave.department,
+                            })}
                           </p>
                         </div>
                       </div>
@@ -330,7 +346,7 @@ export function LeavesClient() {
                     <TableCell>
                       <StatusBadge status={leave.status} />
                     </TableCell>
-                    <TableCell className="pr-5 text-right">
+                    <TableCell className="pe-5 text-end">
                       <div className="flex items-center justify-end gap-1">
                         <Button
                           variant="ghost"
@@ -385,10 +401,8 @@ export function LeavesClient() {
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>New Leave Request</DialogTitle>
-            <DialogDescription>
-              Submit a leave application on behalf of an employee.
-            </DialogDescription>
+            <DialogTitle>{t("leaves.newRequestTitle")}</DialogTitle>
+            <DialogDescription>{t("leaves.newRequestDesc")}</DialogDescription>
           </DialogHeader>
 
           <form
@@ -396,7 +410,7 @@ export function LeavesClient() {
             className="space-y-4"
           >
             <div className="space-y-1.5">
-              <Label>Employee</Label>
+              <Label>{t("common.employee")}</Label>
               <Controller
                 control={form.control}
                 name="employeeId"
@@ -421,7 +435,7 @@ export function LeavesClient() {
             </div>
 
             <div className="space-y-1.5">
-              <Label>Leave Type</Label>
+              <Label>{t("leaves.leaveType")}</Label>
               <Controller
                 control={form.control}
                 name="leaveType"
@@ -434,9 +448,9 @@ export function LeavesClient() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      {LEAVE_TYPES.map((t) => (
-                        <SelectItem key={t} value={t}>
-                          {t}
+                      {LEAVE_TYPES.map((lt) => (
+                        <SelectItem key={lt} value={lt}>
+                          {lt}
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -447,7 +461,7 @@ export function LeavesClient() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="leave-start">Start Date</Label>
+                <Label htmlFor="leave-start">{t("leaves.startDate")}</Label>
                 <Input
                   id="leave-start"
                   type="date"
@@ -455,7 +469,7 @@ export function LeavesClient() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="leave-end">End Date</Label>
+                <Label htmlFor="leave-end">{t("leaves.endDate")}</Label>
                 <Input
                   id="leave-end"
                   type="date"
@@ -470,12 +484,11 @@ export function LeavesClient() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="leave-reason">Reason</Label>
+              <Label htmlFor="leave-reason">{t("leaves.reason")}</Label>
               <Textarea
                 id="leave-reason"
                 rows={3}
                 {...form.register("reason")}
-                placeholder="Briefly state the purpose of leave..."
               />
               {form.formState.errors.reason && (
                 <p className="text-xs text-destructive">
@@ -490,9 +503,9 @@ export function LeavesClient() {
                 variant="outline"
                 onClick={() => setAddOpen(false)}
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
-              <Button type="submit">Submit Request</Button>
+              <Button type="submit">{t("leaves.submitRequest")}</Button>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -506,45 +519,63 @@ export function LeavesClient() {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Leave Request Details</DialogTitle>
-            <DialogDescription>Request ID: {viewingLeave?.id}</DialogDescription>
+            <DialogTitle>{t("leaves.detailsTitle")}</DialogTitle>
+            <DialogDescription>
+              {t("leaves.requestId", { id: viewingLeave?.id ?? "" })}
+            </DialogDescription>
           </DialogHeader>
           {viewingLeave && (
             <div className="space-y-3 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Employee</span>
+                <span className="text-muted-foreground">
+                  {t("common.employee")}
+                </span>
                 <span className="font-semibold">
                   {viewingLeave.employeeName} ({viewingLeave.employeeId})
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Department</span>
-                <span>{viewingLeave.department}</span>
+                <span className="text-muted-foreground">
+                  {t("common.department")}
+                </span>
+                <span>
+                  {t(`departmentsMap.${viewingLeave.department}`, {
+                    defaultValue: viewingLeave.department,
+                  })}
+                </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Leave Type</span>
+                <span className="text-muted-foreground">
+                  {t("leaves.leaveType")}
+                </span>
                 <span className="font-medium">{viewingLeave.leaveType}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Period</span>
+                <span className="text-muted-foreground">
+                  {t("leaves.period")}
+                </span>
                 <span>
                   {formatDate(viewingLeave.startDate)} –{" "}
                   {formatDate(viewingLeave.endDate)} ({viewingLeave.totalDays}d)
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Status</span>
+                <span className="text-muted-foreground">
+                  {t("common.status")}
+                </span>
                 <StatusBadge status={viewingLeave.status} />
               </div>
               {viewingLeave.reviewedBy && (
                 <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Reviewed By</span>
+                  <span className="text-muted-foreground">
+                    {t("leaves.reviewedBy")}
+                  </span>
                   <span>{viewingLeave.reviewedBy}</span>
                 </div>
               )}
               <div className="rounded-lg bg-muted/40 p-3">
                 <p className="text-xs font-medium text-muted-foreground">
-                  Reason
+                  {t("leaves.reason")}
                 </p>
                 <p className="mt-1 text-sm">{viewingLeave.reason}</p>
               </div>
@@ -563,20 +594,22 @@ export function LeavesClient() {
           <AlertDialogHeader>
             <AlertDialogTitle>
               {confirmAction?.nextStatus === "Approved"
-                ? "Approve Leave Request"
-                : "Reject Leave Request"}
+                ? t("leaves.approveTitle")
+                : t("leaves.rejectTitle")}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              Confirm {confirmAction?.nextStatus.toLowerCase()} for{" "}
-              <span className="font-semibold text-foreground">
-                {confirmAction?.leave.employeeName}
-              </span>
-              &apos;s {confirmAction?.leave.leaveType} (
-              {confirmAction?.leave.totalDays} day(s))?
+              {t("leaves.confirmDecisionDesc", {
+                decision: confirmAction
+                  ? t(`statuses.${confirmAction.nextStatus}`)
+                  : "",
+                name: confirmAction?.leave.employeeName ?? "",
+                type: confirmAction?.leave.leaveType ?? "",
+                days: confirmAction?.leave.totalDays ?? 0,
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               variant={
                 confirmAction?.nextStatus === "Rejected"
@@ -585,7 +618,9 @@ export function LeavesClient() {
               }
               onClick={handleConfirmDecision}
             >
-              Confirm {confirmAction?.nextStatus}
+              {confirmAction?.nextStatus === "Approved"
+                ? t("leaves.confirmApprove")
+                : t("leaves.confirmReject")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

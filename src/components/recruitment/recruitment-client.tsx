@@ -12,6 +12,7 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { PageHeader } from "@/components/shared/page-header";
@@ -54,6 +55,7 @@ import { useHRStore } from "@/store/use-hr-store";
 import { CandidateStage, EmploymentType, JobStatus } from "@/types";
 
 export function RecruitmentClient() {
+  const { t } = useTranslation();
   const jobs = useHRStore((s) => s.jobs);
   const candidates = useHRStore((s) => s.candidates);
   const departments = useHRStore((s) => s.departments);
@@ -135,25 +137,25 @@ export function RecruitmentClient() {
 
   const summaryCards = [
     {
-      label: "Total Open Positions",
+      label: t("recruitment.openPositions"),
       value: openPositions,
       icon: Briefcase,
       tone: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400",
     },
     {
-      label: "Total Applications",
+      label: t("recruitment.totalApplications"),
       value: totalApplications,
       icon: Users,
       tone: "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400",
     },
     {
-      label: "Interviews Scheduled",
+      label: t("recruitment.interviewsScheduled"),
       value: interviewsScheduled,
       icon: Calendar,
       tone: "bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400",
     },
     {
-      label: "Offers Released",
+      label: t("recruitment.offersReleased"),
       value: offersReleased,
       icon: FileCheck2,
       tone: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
@@ -163,12 +165,12 @@ export function RecruitmentClient() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Recruitment & Hiring"
-        description="Track active requisitions, applicant volume, and candidate pipeline stages."
+        title={t("recruitment.title")}
+        description={t("recruitment.description")}
         actions={
           <Button size="sm" onClick={() => setAddJobOpen(true)}>
-            <Plus className="mr-1.5 size-4" />
-            Post Job Opening
+            <Plus className="me-1.5 size-4" />
+            {t("recruitment.postJobOpening")}
           </Button>
         }
       />
@@ -202,12 +204,12 @@ export function RecruitmentClient() {
         <CardContent className="p-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="relative flex-1 md:max-w-sm">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search roles, candidates or hubs..."
-                className="pl-8"
+                placeholder={t("recruitment.searchPlaceholder")}
+                className="ps-8"
               />
             </div>
 
@@ -217,13 +219,15 @@ export function RecruitmentClient() {
                 onValueChange={(val) => setDepartmentFilter(val ?? "all")}
               >
                 <SelectTrigger className="w-44">
-                  <SelectValue placeholder="All Departments" />
+                  <SelectValue placeholder={t("common.allDepartments")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Departments</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allDepartments")}
+                  </SelectItem>
                   {departments.map((d) => (
                     <SelectItem key={d.id} value={d.name}>
-                      {d.name}
+                      {t(`departmentsMap.${d.name}`, { defaultValue: d.name })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -234,13 +238,15 @@ export function RecruitmentClient() {
                 onValueChange={(val) => setStageFilter(val ?? "all")}
               >
                 <SelectTrigger className="w-40">
-                  <SelectValue placeholder="All Stages" />
+                  <SelectValue placeholder={t("recruitment.allStages")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Stages</SelectItem>
+                  <SelectItem value="all">
+                    {t("recruitment.allStages")}
+                  </SelectItem>
                   {CANDIDATE_STAGES.map((stage) => (
                     <SelectItem key={stage} value={stage}>
-                      {stage}
+                      {t(`statuses.${stage}`, { defaultValue: stage })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -253,10 +259,12 @@ export function RecruitmentClient() {
       <Tabs defaultValue="pipeline" className="space-y-4">
         <TabsList>
           <TabsTrigger value="pipeline">
-            Candidate Pipeline ({filteredCandidates.length})
+            {t("recruitment.candidatePipeline", {
+              count: filteredCandidates.length,
+            })}
           </TabsTrigger>
           <TabsTrigger value="jobs">
-            Job Openings ({filteredJobs.length})
+            {t("recruitment.jobOpenings", { count: filteredJobs.length })}
           </TabsTrigger>
         </TabsList>
 
@@ -273,7 +281,7 @@ export function RecruitmentClient() {
                   onClick={() =>
                     setStageFilter((prev) => (prev === stage ? "all" : stage))
                   }
-                  className={`rounded-xl border p-3 text-left transition-all ${
+                  className={`rounded-xl border p-3 text-start transition-all ${
                     stageFilter === stage
                       ? "border-primary bg-primary/5 ring-1 ring-primary/30"
                       : "border-border/80 bg-card hover:bg-muted/50"
@@ -281,7 +289,7 @@ export function RecruitmentClient() {
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-medium text-muted-foreground">
-                      {stage}
+                      {t(`statuses.${stage}`, { defaultValue: stage })}
                     </span>
                     <StatusBadge status={stage} />
                   </div>
@@ -296,7 +304,7 @@ export function RecruitmentClient() {
           <Card className="border-border/80 bg-card shadow-xs">
             <CardHeader className="pb-3">
               <CardTitle className="text-base font-semibold">
-                Active Candidates
+                {t("recruitment.activeCandidates")}
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
@@ -304,15 +312,17 @@ export function RecruitmentClient() {
                 <Table>
                   <TableHeader>
                     <TableRow className="hover:bg-transparent">
-                      <TableHead className="pl-5">Candidate</TableHead>
-                      <TableHead>Applied Role</TableHead>
-                      <TableHead>Department</TableHead>
-                      <TableHead>Experience</TableHead>
-                      <TableHead>Rating</TableHead>
-                      <TableHead>Applied Date</TableHead>
-                      <TableHead>Stage</TableHead>
-                      <TableHead className="pr-5 text-right">
-                        Move Stage
+                      <TableHead className="ps-5">
+                        {t("recruitment.candidate")}
+                      </TableHead>
+                      <TableHead>{t("recruitment.appliedRole")}</TableHead>
+                      <TableHead>{t("common.department")}</TableHead>
+                      <TableHead>{t("recruitment.experience")}</TableHead>
+                      <TableHead>{t("recruitment.rating")}</TableHead>
+                      <TableHead>{t("recruitment.appliedDate")}</TableHead>
+                      <TableHead>{t("recruitment.stage")}</TableHead>
+                      <TableHead className="pe-5 text-end">
+                        {t("recruitment.moveStage")}
                       </TableHead>
                     </TableRow>
                   </TableHeader>
@@ -322,7 +332,7 @@ export function RecruitmentClient() {
                         key={cand.id}
                         className="transition-colors hover:bg-muted/40"
                       >
-                        <TableCell className="pl-5">
+                        <TableCell className="ps-5">
                           <div className="flex items-center gap-2.5">
                             <EmployeeAvatar name={cand.name} size="sm" />
                             <div>
@@ -337,7 +347,9 @@ export function RecruitmentClient() {
                           {cand.jobTitle}
                         </TableCell>
                         <TableCell className="text-sm">
-                          {cand.department}
+                          {t(`departmentsMap.${cand.department}`, {
+                            defaultValue: cand.department,
+                          })}
                         </TableCell>
                         <TableCell className="text-sm tabular-nums">
                           {cand.experienceYears} yrs
@@ -354,7 +366,7 @@ export function RecruitmentClient() {
                         <TableCell>
                           <StatusBadge status={cand.stage} />
                         </TableCell>
-                        <TableCell className="pr-5 text-right">
+                        <TableCell className="pe-5 text-end">
                           <Select
                             value={cand.stage}
                             onValueChange={(val) => {
@@ -369,13 +381,13 @@ export function RecruitmentClient() {
                               }
                             }}
                           >
-                            <SelectTrigger size="sm" className="ml-auto w-32">
+                            <SelectTrigger size="sm" className="ms-auto w-32">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
                               {CANDIDATE_STAGES.map((st) => (
                                 <SelectItem key={st} value={st}>
-                                  {st}
+                                  {t(`statuses.${st}`, { defaultValue: st })}
                                 </SelectItem>
                               ))}
                             </SelectContent>
@@ -397,15 +409,17 @@ export function RecruitmentClient() {
                 <Table>
                   <TableHeader>
                     <TableRow className="hover:bg-transparent">
-                      <TableHead className="pl-5">Job Title</TableHead>
-                      <TableHead>Department</TableHead>
-                      <TableHead>Type</TableHead>
-                      <TableHead>Location</TableHead>
-                      <TableHead>Applications</TableHead>
-                      <TableHead>Posted Date</TableHead>
-                      <TableHead>Status</TableHead>
-                      <TableHead className="pr-5 text-right">
-                        Update Status
+                      <TableHead className="ps-5">
+                        {t("recruitment.jobTitle")}
+                      </TableHead>
+                      <TableHead>{t("common.department")}</TableHead>
+                      <TableHead>{t("recruitment.type")}</TableHead>
+                      <TableHead>{t("common.location")}</TableHead>
+                      <TableHead>{t("recruitment.applications")}</TableHead>
+                      <TableHead>{t("recruitment.postedDate")}</TableHead>
+                      <TableHead>{t("common.status")}</TableHead>
+                      <TableHead className="pe-5 text-end">
+                        {t("recruitment.updateStatus")}
                       </TableHead>
                     </TableRow>
                   </TableHeader>
@@ -415,7 +429,7 @@ export function RecruitmentClient() {
                         key={job.id}
                         className="transition-colors hover:bg-muted/40"
                       >
-                        <TableCell className="pl-5">
+                        <TableCell className="ps-5">
                           <div>
                             <p className="text-sm font-medium">{job.title}</p>
                             <p className="text-xs text-muted-foreground">
@@ -424,7 +438,9 @@ export function RecruitmentClient() {
                           </div>
                         </TableCell>
                         <TableCell className="text-sm">
-                          {job.department}
+                          {t(`departmentsMap.${job.department}`, {
+                            defaultValue: job.department,
+                          })}
                         </TableCell>
                         <TableCell className="text-sm text-muted-foreground">
                           {job.employmentType}
@@ -447,7 +463,7 @@ export function RecruitmentClient() {
                         <TableCell>
                           <StatusBadge status={job.status} />
                         </TableCell>
-                        <TableCell className="pr-5 text-right">
+                        <TableCell className="pe-5 text-end">
                           <Select
                             value={job.status}
                             onValueChange={(val) => {
@@ -459,13 +475,19 @@ export function RecruitmentClient() {
                               }
                             }}
                           >
-                            <SelectTrigger size="sm" className="ml-auto w-28">
+                            <SelectTrigger size="sm" className="ms-auto w-28">
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="Open">Open</SelectItem>
-                              <SelectItem value="On Hold">On Hold</SelectItem>
-                              <SelectItem value="Closed">Closed</SelectItem>
+                              <SelectItem value="Open">
+                                {t("statuses.Open")}
+                              </SelectItem>
+                              <SelectItem value="On Hold">
+                                {t("statuses.On Hold")}
+                              </SelectItem>
+                              <SelectItem value="Closed">
+                                {t("statuses.Closed")}
+                              </SelectItem>
                             </SelectContent>
                           </Select>
                         </TableCell>
@@ -482,14 +504,14 @@ export function RecruitmentClient() {
       <Dialog open={addJobOpen} onOpenChange={setAddJobOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Post New Job Opening</DialogTitle>
+            <DialogTitle>{t("recruitment.postJobTitle")}</DialogTitle>
             <DialogDescription>
-              Create a new requisition in the NEXHR talent pipeline.
+              {t("recruitment.postJobDesc")}
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleCreateJob} className="space-y-4">
             <div className="space-y-1.5">
-              <Label htmlFor="job-title">Job Title</Label>
+              <Label htmlFor="job-title">{t("recruitment.jobTitle")}</Label>
               <Input
                 id="job-title"
                 value={jobTitle}
@@ -501,7 +523,7 @@ export function RecruitmentClient() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label>Department</Label>
+                <Label>{t("common.department")}</Label>
                 <Select
                   value={jobDept}
                   onValueChange={(val) => val && setJobDept(val)}
@@ -512,7 +534,9 @@ export function RecruitmentClient() {
                   <SelectContent>
                     {departments.map((d) => (
                       <SelectItem key={d.id} value={d.name}>
-                        {d.name}
+                        {t(`departmentsMap.${d.name}`, {
+                          defaultValue: d.name,
+                        })}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -520,7 +544,7 @@ export function RecruitmentClient() {
               </div>
 
               <div className="space-y-1.5">
-                <Label>Employment Type</Label>
+                <Label>{t("employees.employmentType")}</Label>
                 <Select
                   value={jobType}
                   onValueChange={(val) =>
@@ -531,9 +555,9 @@ export function RecruitmentClient() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {EMPLOYMENT_TYPES.map((t) => (
-                      <SelectItem key={t} value={t}>
-                        {t}
+                    {EMPLOYMENT_TYPES.map((et) => (
+                      <SelectItem key={et} value={et}>
+                        {et}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -541,7 +565,7 @@ export function RecruitmentClient() {
               </div>
 
               <div className="space-y-1.5">
-                <Label>Location</Label>
+                <Label>{t("common.location")}</Label>
                 <Select
                   value={jobLoc}
                   onValueChange={(val) => val && setJobLoc(val)}
@@ -560,7 +584,9 @@ export function RecruitmentClient() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="job-salary">Compensation Range</Label>
+                <Label htmlFor="job-salary">
+                  {t("recruitment.compensationRange")}
+                </Label>
                 <Input
                   id="job-salary"
                   value={jobSalary}
@@ -575,9 +601,9 @@ export function RecruitmentClient() {
                 variant="outline"
                 onClick={() => setAddJobOpen(false)}
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
-              <Button type="submit">Publish Opening</Button>
+              <Button type="submit">{t("recruitment.publishOpening")}</Button>
             </DialogFooter>
           </form>
         </DialogContent>

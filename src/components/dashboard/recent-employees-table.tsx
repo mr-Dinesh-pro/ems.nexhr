@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ interface RecentEmployeesTableProps {
 }
 
 export function RecentEmployeesTable({ employees }: RecentEmployeesTableProps) {
+  const { t } = useTranslation();
   const recent = [...employees]
     .sort((a, b) => b.joiningDate.localeCompare(a.joiningDate))
     .slice(0, 6);
@@ -37,16 +39,16 @@ export function RecentEmployeesTable({ employees }: RecentEmployeesTableProps) {
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
         <div>
           <CardTitle className="text-base font-semibold">
-            Recent Employees
+            {t("dashboard.recentEmployees")}
           </CardTitle>
           <CardDescription>
-            Latest additions to the organization directory
+            {t("dashboard.recentEmployeesDesc")}
           </CardDescription>
         </div>
         <Button variant="outline" size="sm" asChild>
           <Link href="/employees">
-            View All
-            <ArrowRight className="ml-1 size-3.5" />
+            {t("dashboard.viewAll")}
+            <ArrowRight className="ms-1 size-3.5 rtl:rotate-180" />
           </Link>
         </Button>
       </CardHeader>
@@ -56,12 +58,14 @@ export function RecentEmployeesTable({ employees }: RecentEmployeesTableProps) {
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
-                <TableHead className="pl-5">Employee ID</TableHead>
-                <TableHead>Employee</TableHead>
-                <TableHead>Department</TableHead>
-                <TableHead>Designation</TableHead>
-                <TableHead>Joining Date</TableHead>
-                <TableHead className="pr-5 text-right">Status</TableHead>
+                <TableHead className="ps-5">{t("common.employeeId")}</TableHead>
+                <TableHead>{t("common.employee")}</TableHead>
+                <TableHead>{t("common.department")}</TableHead>
+                <TableHead>{t("common.designation")}</TableHead>
+                <TableHead>{t("dashboard.joiningDate")}</TableHead>
+                <TableHead className="pe-5 text-end">
+                  {t("common.status")}
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -70,7 +74,7 @@ export function RecentEmployeesTable({ employees }: RecentEmployeesTableProps) {
                   key={emp.id}
                   className="transition-colors hover:bg-muted/40"
                 >
-                  <TableCell className="pl-5 font-mono text-xs text-muted-foreground">
+                  <TableCell className="ps-5 font-mono text-xs text-muted-foreground">
                     {emp.id}
                   </TableCell>
                   <TableCell>
@@ -94,7 +98,9 @@ export function RecentEmployeesTable({ employees }: RecentEmployeesTableProps) {
                     </Link>
                   </TableCell>
                   <TableCell className="text-sm text-foreground">
-                    {emp.department}
+                    {t(`departmentsMap.${emp.department}`, {
+                      defaultValue: emp.department,
+                    })}
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {emp.designation}
@@ -102,7 +108,7 @@ export function RecentEmployeesTable({ employees }: RecentEmployeesTableProps) {
                   <TableCell className="text-sm text-muted-foreground tabular-nums">
                     {formatDate(emp.joiningDate)}
                   </TableCell>
-                  <TableCell className="pr-5 text-right">
+                  <TableCell className="pe-5 text-end">
                     <StatusBadge status={emp.status} />
                   </TableCell>
                 </TableRow>

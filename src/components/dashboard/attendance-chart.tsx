@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -22,6 +23,7 @@ export function AttendanceChart({
   absent,
   onLeave,
 }: AttendanceChartProps) {
+  const { t } = useTranslation();
   const total = Math.max(1, present + absent + onLeave);
   const presentPct = Math.round((present / total) * 1000) / 10;
   const absentPct = Math.round((absent / total) * 1000) / 10;
@@ -29,19 +31,19 @@ export function AttendanceChart({
 
   const items = [
     {
-      label: "Present",
+      label: t("statuses.Present"),
       count: present,
       pct: presentPct,
       dot: "bg-emerald-500",
     },
     {
-      label: "On Leave",
+      label: t("statuses.On Leave"),
       count: onLeave,
       pct: leavePct,
       dot: "bg-amber-500",
     },
     {
-      label: "Absent",
+      label: t("statuses.Absent"),
       count: absent,
       pct: absentPct,
       dot: "bg-rose-500",
@@ -53,14 +55,16 @@ export function AttendanceChart({
       <CardHeader className="flex flex-row items-start justify-between gap-2 pb-2">
         <div>
           <CardTitle className="text-base font-semibold">
-            Attendance Overview
+            {t("dashboard.attendanceOverview")}
           </CardTitle>
-          <CardDescription>Daily workforce check-in snapshot</CardDescription>
+          <CardDescription>
+            {t("dashboard.attendanceOverviewDesc")}
+          </CardDescription>
         </div>
         <Button variant="ghost" size="xs" asChild>
           <Link href="/attendance">
-            Details
-            <ArrowRight className="ml-1 size-3.5" />
+            {t("dashboard.details")}
+            <ArrowRight className="ms-1 size-3.5 rtl:rotate-180" />
           </Link>
         </Button>
       </CardHeader>
@@ -71,12 +75,12 @@ export function AttendanceChart({
             <span className="text-3xl font-bold tracking-tight tabular-nums">
               {presentPct}%
             </span>
-            <span className="ml-2 text-xs text-muted-foreground">
-              attendance rate today
+            <span className="ms-2 text-xs text-muted-foreground">
+              {t("dashboard.attendanceRateToday")}
             </span>
           </div>
           <span className="text-xs font-medium text-muted-foreground tabular-nums">
-            {total} total staff
+            {t("dashboard.totalStaffCount", { count: total })}
           </span>
         </div>
 
@@ -84,17 +88,17 @@ export function AttendanceChart({
           <div
             className="bg-emerald-500 transition-all duration-300"
             style={{ width: `${presentPct}%` }}
-            title={`Present: ${present}`}
+            title={`${t("statuses.Present")}: ${present}`}
           />
           <div
             className="bg-amber-500 transition-all duration-300"
             style={{ width: `${leavePct}%` }}
-            title={`On Leave: ${onLeave}`}
+            title={`${t("statuses.On Leave")}: ${onLeave}`}
           />
           <div
             className="bg-rose-500 transition-all duration-300"
             style={{ width: `${absentPct}%` }}
-            title={`Absent: ${absent}`}
+            title={`${t("statuses.Absent")}: ${absent}`}
           />
         </div>
 
@@ -114,7 +118,7 @@ export function AttendanceChart({
                 {item.count}
               </p>
               <p className="text-[11px] text-muted-foreground tabular-nums">
-                {item.pct}% of staff
+                {t("dashboard.percentOfStaff", { pct: item.pct })}
               </p>
             </div>
           ))}

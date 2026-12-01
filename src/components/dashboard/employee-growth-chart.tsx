@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { TrendingUp } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
   Card,
   CardContent,
@@ -19,6 +20,7 @@ interface EmployeeGrowthChartProps {
 export function EmployeeGrowthChart({
   currentTotal,
 }: EmployeeGrowthChartProps) {
+  const { t } = useTranslation();
   const [hoveredIdx, setHoveredIdx] = React.useState<number | null>(11);
 
   const data = React.useMemo(() => {
@@ -42,11 +44,9 @@ export function EmployeeGrowthChart({
       <CardHeader className="flex flex-col gap-2 pb-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <CardTitle className="text-base font-semibold">
-            Employee Growth
+            {t("dashboard.employeeGrowth")}
           </CardTitle>
-          <CardDescription>
-            12-month workforce expansion & monthly new joiners
-          </CardDescription>
+          <CardDescription>{t("dashboard.employeeGrowthDesc")}</CardDescription>
         </div>
         <div className="flex items-center gap-3 rounded-lg border border-border/80 bg-muted/40 px-3 py-1.5 text-xs">
           <div className="flex items-center gap-1.5">
@@ -56,10 +56,10 @@ export function EmployeeGrowthChart({
             </span>
           </div>
           <span className="font-medium text-foreground tabular-nums">
-            {activeItem.headcount} total
+            {activeItem.headcount} {t("dashboard.totalLabel")}
           </span>
           <span className="font-medium text-emerald-600 dark:text-emerald-400 tabular-nums">
-            +{activeItem.joined} joined
+            +{activeItem.joined} {t("dashboard.joinedLabel")}
           </span>
         </div>
       </CardHeader>

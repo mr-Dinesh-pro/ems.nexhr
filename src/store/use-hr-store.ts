@@ -25,6 +25,7 @@ import {
   JobStatus,
   LeaveRequest,
   LeaveStatus,
+  Locale,
   PayrollRecord,
   PerformanceRating,
   PerformanceRecord,
@@ -61,10 +62,12 @@ interface HRStoreState {
   activities: ActivityItem[];
   notifications: HRNotification[];
   settings: HRSettings;
+  locale: Locale;
   sidebarCollapsed: boolean;
   hasHydrated: boolean;
 
   setHasHydrated: (val: boolean) => void;
+  setLocale: (locale: Locale) => void;
   toggleSidebar: () => void;
   setSidebarCollapsed: (val: boolean) => void;
 
@@ -153,10 +156,12 @@ export const useHRStore = create<HRStoreState>()(
       activities: INITIAL_ACTIVITIES,
       notifications: INITIAL_NOTIFICATIONS,
       settings: DEFAULT_SETTINGS,
+      locale: "en",
       sidebarCollapsed: false,
       hasHydrated: false,
 
       setHasHydrated: (val) => set({ hasHydrated: val }),
+      setLocale: (locale) => set({ locale }),
       toggleSidebar: () =>
         set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
       setSidebarCollapsed: (val) => set({ sidebarCollapsed: val }),

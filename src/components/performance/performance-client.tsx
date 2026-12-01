@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { PageHeader } from "@/components/shared/page-header";
@@ -55,6 +56,7 @@ import { useHRStore } from "@/store/use-hr-store";
 import { PerformanceRecord } from "@/types";
 
 export function PerformanceClient() {
+  const { t } = useTranslation();
   const performance = useHRStore((s) => s.performance);
   const departments = useHRStore((s) => s.departments);
   const updatePerformanceReview = useHRStore((s) => s.updatePerformanceReview);
@@ -132,25 +134,25 @@ export function PerformanceClient() {
 
   const summaryCards = [
     {
-      label: "Avg. Performance Score",
+      label: t("performance.avgScore"),
       value: `${avgScore} / 100`,
       icon: Award,
       tone: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400",
     },
     {
-      label: "Top Performers (90+)",
+      label: t("performance.topPerformers"),
       value: topPerformers,
       icon: Sparkles,
       tone: "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400",
     },
     {
-      label: "Reviews Completed",
+      label: t("performance.reviewsCompleted"),
       value: completedReviews,
       icon: CheckCircle2,
       tone: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400",
     },
     {
-      label: "Pending Reviews",
+      label: t("performance.pendingReviews"),
       value: pendingReviews,
       icon: Clock3,
       tone: "bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400",
@@ -160,8 +162,8 @@ export function PerformanceClient() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Performance Management"
-        description="Monitor quarterly appraisal scores, goal completion, and manager feedback."
+        title={t("performance.title")}
+        description={t("performance.description")}
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -193,12 +195,12 @@ export function PerformanceClient() {
         <CardContent className="p-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div className="relative flex-1 md:max-w-sm">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search employee, ID or role..."
-                className="pl-8"
+                placeholder={t("performance.searchPlaceholder")}
+                className="ps-8"
               />
             </div>
 
@@ -208,13 +210,15 @@ export function PerformanceClient() {
                 onValueChange={(val) => setDepartmentFilter(val ?? "all")}
               >
                 <SelectTrigger className="w-44">
-                  <SelectValue placeholder="All Departments" />
+                  <SelectValue placeholder={t("common.allDepartments")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Departments</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allDepartments")}
+                  </SelectItem>
                   {departments.map((d) => (
                     <SelectItem key={d.id} value={d.name}>
-                      {d.name}
+                      {t(`departmentsMap.${d.name}`, { defaultValue: d.name })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -225,13 +229,23 @@ export function PerformanceClient() {
                 onValueChange={(val) => setStatusFilter(val ?? "all")}
               >
                 <SelectTrigger className="w-40">
-                  <SelectValue placeholder="Review Status" />
+                  <SelectValue
+                    placeholder={t("performance.reviewStatusFilter")}
+                  />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Statuses</SelectItem>
-                  <SelectItem value="Completed">Completed</SelectItem>
-                  <SelectItem value="In Progress">In Progress</SelectItem>
-                  <SelectItem value="Pending">Pending</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allStatuses")}
+                  </SelectItem>
+                  <SelectItem value="Completed">
+                    {t("statuses.Completed")}
+                  </SelectItem>
+                  <SelectItem value="In Progress">
+                    {t("statuses.In Progress")}
+                  </SelectItem>
+                  <SelectItem value="Pending">
+                    {t("statuses.Pending")}
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -245,14 +259,18 @@ export function PerformanceClient() {
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="pl-5">Employee</TableHead>
-                  <TableHead>Department</TableHead>
-                  <TableHead>Designation</TableHead>
-                  <TableHead className="w-44">Performance Score</TableHead>
-                  <TableHead>Rating</TableHead>
-                  <TableHead>Last Review</TableHead>
-                  <TableHead>Review Status</TableHead>
-                  <TableHead className="pr-5 text-right">Actions</TableHead>
+                  <TableHead className="ps-5">{t("common.employee")}</TableHead>
+                  <TableHead>{t("common.department")}</TableHead>
+                  <TableHead>{t("common.designation")}</TableHead>
+                  <TableHead className="w-44">
+                    {t("performance.performanceScore")}
+                  </TableHead>
+                  <TableHead>{t("performance.rating")}</TableHead>
+                  <TableHead>{t("performance.lastReview")}</TableHead>
+                  <TableHead>{t("performance.reviewStatus")}</TableHead>
+                  <TableHead className="pe-5 text-end">
+                    {t("common.actions")}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -261,7 +279,7 @@ export function PerformanceClient() {
                     key={rec.id}
                     className="transition-colors hover:bg-muted/40"
                   >
-                    <TableCell className="pl-5">
+                    <TableCell className="ps-5">
                       <Link
                         href={`/employees/${rec.employeeId}`}
                         className="flex items-center gap-2.5 hover:text-primary"
@@ -277,14 +295,18 @@ export function PerformanceClient() {
                         </div>
                       </Link>
                     </TableCell>
-                    <TableCell className="text-sm">{rec.department}</TableCell>
+                    <TableCell className="text-sm">
+                      {t(`departmentsMap.${rec.department}`, {
+                        defaultValue: rec.department,
+                      })}
+                    </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
                       {rec.designation}
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center gap-2.5">
                         <Progress value={rec.score} className="h-2 flex-1" />
-                        <span className="w-10 text-right text-xs font-semibold tabular-nums">
+                        <span className="w-10 text-end text-xs font-semibold tabular-nums">
                           {rec.score}%
                         </span>
                       </div>
@@ -298,7 +320,7 @@ export function PerformanceClient() {
                     <TableCell>
                       <StatusBadge status={rec.reviewStatus} />
                     </TableCell>
-                    <TableCell className="pr-5 text-right">
+                    <TableCell className="pe-5 text-end">
                       <div className="flex items-center justify-end gap-1.5">
                         <Button
                           variant="ghost"
@@ -313,8 +335,8 @@ export function PerformanceClient() {
                           size="xs"
                           onClick={() => setReviewTarget(rec)}
                         >
-                          <ClipboardEdit className="mr-1 size-3.5" />
-                          Review
+                          <ClipboardEdit className="me-1 size-3.5" />
+                          {t("performance.reviewBtn")}
                         </Button>
                       </div>
                     </TableCell>
@@ -334,7 +356,7 @@ export function PerformanceClient() {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Performance Appraisal Summary</DialogTitle>
+            <DialogTitle>{t("performance.summaryTitle")}</DialogTitle>
             <DialogDescription>
               {detailTarget?.employeeName} · {detailTarget?.designation}
             </DialogDescription>
@@ -343,7 +365,9 @@ export function PerformanceClient() {
             <div className="space-y-4 text-sm">
               <div className="flex items-center justify-between rounded-xl border border-border bg-muted/30 p-3.5">
                 <div>
-                  <p className="text-xs text-muted-foreground">Overall Score</p>
+                  <p className="text-xs text-muted-foreground">
+                    {t("performance.overallScore")}
+                  </p>
                   <p className="text-2xl font-bold tabular-nums">
                     {detailTarget.score} / 100
                   </p>
@@ -353,25 +377,33 @@ export function PerformanceClient() {
 
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Reviewer</span>
+                  <span className="text-muted-foreground">
+                    {t("performance.reviewer")}
+                  </span>
                   <span className="font-medium">{detailTarget.reviewer}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Goals Met</span>
+                  <span className="text-muted-foreground">
+                    {t("performance.goalsMet")}
+                  </span>
                   <span className="font-medium tabular-nums">
-                    {detailTarget.goalsCompleted} of {detailTarget.totalGoals}{" "}
-                    OKRs
+                    {t("performance.goalsOkrs", {
+                      completed: detailTarget.goalsCompleted,
+                      total: detailTarget.totalGoals,
+                    })}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Review Status</span>
+                  <span className="text-muted-foreground">
+                    {t("performance.reviewStatus")}
+                  </span>
                   <StatusBadge status={detailTarget.reviewStatus} />
                 </div>
               </div>
 
               <div className="rounded-lg bg-muted/40 p-3">
                 <p className="text-xs font-medium text-muted-foreground">
-                  Manager Feedback
+                  {t("performance.managerFeedback")}
                 </p>
                 <p className="mt-1 leading-relaxed">{detailTarget.feedback}</p>
               </div>
@@ -389,10 +421,12 @@ export function PerformanceClient() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>
-              Update Review — {reviewTarget?.employeeName}
+              {t("performance.updateReviewTitle", {
+                name: reviewTarget?.employeeName ?? "",
+              })}
             </DialogTitle>
             <DialogDescription>
-              Record performance score, goal progress, and manager evaluation.
+              {t("performance.updateReviewDesc")}
             </DialogDescription>
           </DialogHeader>
 
@@ -402,7 +436,9 @@ export function PerformanceClient() {
           >
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="perf-score">Score (1–100)</Label>
+                <Label htmlFor="perf-score">
+                  {t("performance.scoreLabel")}
+                </Label>
                 <Input
                   id="perf-score"
                   type="number"
@@ -418,7 +454,9 @@ export function PerformanceClient() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="perf-goals">Goals Met (out of 5)</Label>
+                <Label htmlFor="perf-goals">
+                  {t("performance.goalsMetLabel")}
+                </Label>
                 <Input
                   id="perf-goals"
                   type="number"
@@ -430,7 +468,7 @@ export function PerformanceClient() {
             </div>
 
             <div className="space-y-1.5">
-              <Label>Review Status</Label>
+              <Label>{t("performance.reviewStatus")}</Label>
               <Controller
                 control={form.control}
                 name="reviewStatus"
@@ -443,9 +481,15 @@ export function PerformanceClient() {
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Completed">Completed</SelectItem>
-                      <SelectItem value="In Progress">In Progress</SelectItem>
-                      <SelectItem value="Pending">Pending</SelectItem>
+                      <SelectItem value="Completed">
+                        {t("statuses.Completed")}
+                      </SelectItem>
+                      <SelectItem value="In Progress">
+                        {t("statuses.In Progress")}
+                      </SelectItem>
+                      <SelectItem value="Pending">
+                        {t("statuses.Pending")}
+                      </SelectItem>
                     </SelectContent>
                   </Select>
                 )}
@@ -453,7 +497,9 @@ export function PerformanceClient() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="perf-feedback">Review Feedback</Label>
+              <Label htmlFor="perf-feedback">
+                {t("performance.feedbackLabel")}
+              </Label>
               <Textarea
                 id="perf-feedback"
                 rows={3}
@@ -472,9 +518,9 @@ export function PerformanceClient() {
                 variant="outline"
                 onClick={() => setReviewTarget(null)}
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
-              <Button type="submit">Save Review</Button>
+              <Button type="submit">{t("performance.saveReview")}</Button>
             </DialogFooter>
           </form>
         </DialogContent>

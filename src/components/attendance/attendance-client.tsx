@@ -16,6 +16,7 @@ import {
   UserX,
   Users,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
 import { PageHeader } from "@/components/shared/page-header";
@@ -60,6 +61,7 @@ import { useHRStore } from "@/store/use-hr-store";
 import { AttendanceStatus } from "@/types";
 
 export function AttendanceClient() {
+  const { t } = useTranslation();
   const employees = useHRStore((s) => s.employees);
   const departments = useHRStore((s) => s.departments);
 
@@ -194,31 +196,31 @@ export function AttendanceClient() {
 
   const summaryCards = [
     {
-      label: "Total Employees",
+      label: t("attendance.totalEmployees"),
       value: totalCount,
       icon: Users,
       tone: "text-indigo-600 bg-indigo-50 dark:bg-indigo-500/15 dark:text-indigo-400",
     },
     {
-      label: "Present Today",
+      label: t("attendance.presentToday"),
       value: presentCount,
       icon: UserCheck,
       tone: "text-emerald-600 bg-emerald-50 dark:bg-emerald-500/15 dark:text-emerald-400",
     },
     {
-      label: "Absent",
+      label: t("attendance.absent"),
       value: absentCount,
       icon: UserX,
       tone: "text-rose-600 bg-rose-50 dark:bg-rose-500/15 dark:text-rose-400",
     },
     {
-      label: "Late Arrivals",
+      label: t("attendance.lateArrivals"),
       value: lateCount,
       icon: ClockAlert,
       tone: "text-amber-600 bg-amber-50 dark:bg-amber-500/15 dark:text-amber-400",
     },
     {
-      label: "Attendance Rate",
+      label: t("attendance.attendanceRate"),
       value: `${attendancePct}%`,
       icon: CheckCircle2,
       tone: "text-violet-600 bg-violet-50 dark:bg-violet-500/15 dark:text-violet-400",
@@ -228,17 +230,17 @@ export function AttendanceClient() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Attendance Management"
-        description="Track daily check-ins, late arrivals, and shift working hours across hubs."
+        title={t("attendance.title")}
+        description={t("attendance.description")}
         actions={
           <>
             <Button variant="outline" size="sm" onClick={handleExport}>
-              <Download className="mr-1.5 size-4" />
-              Export Log
+              <Download className="me-1.5 size-4" />
+              {t("attendance.exportLog")}
             </Button>
             <Button size="sm" onClick={() => setMarkDialogOpen(true)}>
-              <CalendarClock className="mr-1.5 size-4" />
-              Mark Attendance
+              <CalendarClock className="me-1.5 size-4" />
+              {t("attendance.markAttendance")}
             </Button>
           </>
         }
@@ -279,7 +281,7 @@ export function AttendanceClient() {
                     variant="outline"
                     className="w-48 justify-start font-normal"
                   >
-                    <CalendarIcon className="mr-2 size-4 text-muted-foreground" />
+                    <CalendarIcon className="me-2 size-4 text-muted-foreground" />
                     {formatDate(selectedDate)}
                   </Button>
                 </PopoverTrigger>
@@ -299,15 +301,15 @@ export function AttendanceClient() {
               </Popover>
 
               <div className="relative w-full sm:w-64">
-                <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Search className="pointer-events-none absolute top-1/2 start-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value);
                     setPage(1);
                   }}
-                  placeholder="Search employee or ID..."
-                  className="pl-8"
+                  placeholder={t("attendance.searchPlaceholder")}
+                  className="ps-8"
                 />
               </div>
             </div>
@@ -321,13 +323,15 @@ export function AttendanceClient() {
                 }}
               >
                 <SelectTrigger className="w-44">
-                  <SelectValue placeholder="All Departments" />
+                  <SelectValue placeholder={t("common.allDepartments")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Departments</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allDepartments")}
+                  </SelectItem>
                   {departments.map((d) => (
                     <SelectItem key={d.id} value={d.name}>
-                      {d.name}
+                      {t(`departmentsMap.${d.name}`, { defaultValue: d.name })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -341,13 +345,15 @@ export function AttendanceClient() {
                 }}
               >
                 <SelectTrigger className="w-36">
-                  <SelectValue placeholder="All Statuses" />
+                  <SelectValue placeholder={t("common.allStatuses")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Statuses</SelectItem>
+                  <SelectItem value="all">
+                    {t("common.allStatuses")}
+                  </SelectItem>
                   {ATTENDANCE_STATUSES.map((st) => (
                     <SelectItem key={st} value={st}>
-                      {st}
+                      {t(`statuses.${st}`, { defaultValue: st })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -363,15 +369,15 @@ export function AttendanceClient() {
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="pl-5">Employee</TableHead>
-                  <TableHead>Employee ID</TableHead>
-                  <TableHead>Department</TableHead>
-                  <TableHead>Check-in</TableHead>
-                  <TableHead>Check-out</TableHead>
-                  <TableHead>Working Hours</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="pr-5 text-right">
-                    Update Status
+                  <TableHead className="ps-5">{t("common.employee")}</TableHead>
+                  <TableHead>{t("common.employeeId")}</TableHead>
+                  <TableHead>{t("common.department")}</TableHead>
+                  <TableHead>{t("attendance.checkIn")}</TableHead>
+                  <TableHead>{t("attendance.checkOut")}</TableHead>
+                  <TableHead>{t("attendance.workingHours")}</TableHead>
+                  <TableHead>{t("common.status")}</TableHead>
+                  <TableHead className="pe-5 text-end">
+                    {t("attendance.updateStatus")}
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -381,7 +387,7 @@ export function AttendanceClient() {
                     key={rec.id}
                     className="transition-colors hover:bg-muted/40"
                   >
-                    <TableCell className="pl-5">
+                    <TableCell className="ps-5">
                       <Link
                         href={`/employees/${rec.employeeId}`}
                         className="flex items-center gap-2.5 hover:text-primary"
@@ -395,7 +401,11 @@ export function AttendanceClient() {
                     <TableCell className="font-mono text-xs text-muted-foreground">
                       {rec.employeeId}
                     </TableCell>
-                    <TableCell className="text-sm">{rec.department}</TableCell>
+                    <TableCell className="text-sm">
+                      {t(`departmentsMap.${rec.department}`, {
+                        defaultValue: rec.department,
+                      })}
+                    </TableCell>
                     <TableCell className="text-sm tabular-nums">
                       {rec.checkIn ?? "—"}
                     </TableCell>
@@ -408,7 +418,7 @@ export function AttendanceClient() {
                     <TableCell>
                       <StatusBadge status={rec.status} />
                     </TableCell>
-                    <TableCell className="pr-5 text-right">
+                    <TableCell className="pe-5 text-end">
                       <Select
                         value={rec.status}
                         onValueChange={(val) => {
@@ -421,13 +431,13 @@ export function AttendanceClient() {
                           }
                         }}
                       >
-                        <SelectTrigger size="sm" className="ml-auto w-28">
+                        <SelectTrigger size="sm" className="ms-auto w-28">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
                           {ATTENDANCE_STATUSES.map((st) => (
                             <SelectItem key={st} value={st}>
-                              {st}
+                              {t(`statuses.${st}`, { defaultValue: st })}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -441,9 +451,9 @@ export function AttendanceClient() {
 
           <div className="flex flex-col items-center justify-between gap-3 border-t border-border px-5 py-3.5 text-xs text-muted-foreground sm:flex-row">
             <p className="tabular-nums">
-              Showing {(safePage - 1) * pageSize + 1}–
-              {Math.min(safePage * pageSize, filtered.length)} of{" "}
-              {filtered.length} records
+              {t("common.showing")} {(safePage - 1) * pageSize + 1}–
+              {Math.min(safePage * pageSize, filtered.length)} {t("common.of")}{" "}
+              {filtered.length} {t("attendance.records")}
             </p>
             <div className="flex items-center gap-2">
               <Button
@@ -452,11 +462,11 @@ export function AttendanceClient() {
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                <ChevronLeft className="mr-1 size-4" />
-                Prev
+                <ChevronLeft className="me-1 size-4 rtl:rotate-180" />
+                {t("common.prevShort")}
               </Button>
               <span className="px-2 font-medium text-foreground tabular-nums">
-                Page {safePage} of {totalPages}
+                {t("common.page")} {safePage} {t("common.of")} {totalPages}
               </span>
               <Button
                 variant="outline"
@@ -464,8 +474,8 @@ export function AttendanceClient() {
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               >
-                Next
-                <ChevronRight className="ml-1 size-4" />
+                {t("common.next")}
+                <ChevronRight className="ms-1 size-4 rtl:rotate-180" />
               </Button>
             </div>
           </div>
@@ -475,14 +485,14 @@ export function AttendanceClient() {
       <Dialog open={markDialogOpen} onOpenChange={setMarkDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Mark Daily Attendance</DialogTitle>
+            <DialogTitle>{t("attendance.modalTitle")}</DialogTitle>
             <DialogDescription>
-              Update attendance status for {formatDate(selectedDate)}.
+              {t("attendance.modalDesc", { date: formatDate(selectedDate) })}
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleMarkSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <Label>Employee</Label>
+              <Label>{t("common.employee")}</Label>
               <Select
                 value={markEmployeeId}
                 onValueChange={(val) => val && setMarkEmployeeId(val)}
@@ -501,7 +511,7 @@ export function AttendanceClient() {
             </div>
 
             <div className="space-y-1.5">
-              <Label>Attendance Status</Label>
+              <Label>{t("attendance.attendanceStatus")}</Label>
               <Select
                 value={markStatus}
                 onValueChange={(val) =>
@@ -514,7 +524,7 @@ export function AttendanceClient() {
                 <SelectContent>
                   {ATTENDANCE_STATUSES.map((st) => (
                     <SelectItem key={st} value={st}>
-                      {st}
+                      {t(`statuses.${st}`, { defaultValue: st })}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -527,9 +537,9 @@ export function AttendanceClient() {
                 variant="outline"
                 onClick={() => setMarkDialogOpen(false)}
               >
-                Cancel
+                {t("common.cancel")}
               </Button>
-              <Button type="submit">Save Attendance</Button>
+              <Button type="submit">{t("attendance.saveAttendance")}</Button>
             </DialogFooter>
           </form>
         </DialogContent>

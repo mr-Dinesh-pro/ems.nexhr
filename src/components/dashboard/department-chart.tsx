@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import {
   Card,
   CardContent,
@@ -16,6 +17,7 @@ interface DepartmentChartProps {
 }
 
 export function DepartmentChart({ employees }: DepartmentChartProps) {
+  const { t } = useTranslation();
   const [hoveredDept, setHoveredDept] = React.useState<string | null>(null);
 
   const distribution = React.useMemo(() => {
@@ -73,10 +75,10 @@ export function DepartmentChart({ employees }: DepartmentChartProps) {
     <Card className="border-border/80 bg-card shadow-xs">
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-semibold">
-          Department Distribution
+          {t("dashboard.departmentDistribution")}
         </CardTitle>
         <CardDescription>
-          Headcount breakdown across organizational units
+          {t("dashboard.departmentDistributionDesc")}
         </CardDescription>
       </CardHeader>
 
@@ -86,7 +88,7 @@ export function DepartmentChart({ employees }: DepartmentChartProps) {
             <svg
               viewBox="0 0 144 144"
               className="size-full -rotate-90"
-              aria-label="Department distribution chart"
+              aria-label={t("dashboard.departmentDistribution")}
             >
               <circle
                 cx="72"
@@ -119,7 +121,11 @@ export function DepartmentChart({ employees }: DepartmentChartProps) {
                 {activeSeg ? activeSeg.count : total}
               </span>
               <span className="max-w-[84px] truncate text-[11px] font-medium text-muted-foreground">
-                {activeSeg ? activeSeg.name : "Total Staff"}
+                {activeSeg
+                  ? t(`departmentsMap.${activeSeg.name}`, {
+                      defaultValue: activeSeg.name,
+                    })
+                  : t("dashboard.totalStaff")}
               </span>
             </div>
           </div>
@@ -138,14 +144,16 @@ export function DepartmentChart({ employees }: DepartmentChartProps) {
                     style={{ backgroundColor: item.color }}
                   />
                   <span className="truncate font-medium text-foreground">
-                    {item.name}
+                    {t(`departmentsMap.${item.name}`, {
+                      defaultValue: item.name,
+                    })}
                   </span>
                 </div>
                 <div className="flex shrink-0 items-center gap-2 tabular-nums">
                   <span className="font-semibold text-foreground">
                     {item.count}
                   </span>
-                  <span className="w-10 text-right text-muted-foreground">
+                  <span className="w-10 text-end text-muted-foreground">
                     {item.percent}%
                   </span>
                 </div>

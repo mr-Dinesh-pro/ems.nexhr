@@ -3,6 +3,7 @@
 import * as React from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -48,9 +49,11 @@ export function EmployeeFormSheet({
   onOpenChange,
   employee,
 }: EmployeeFormSheetProps) {
+  const { t } = useTranslation();
   const isEditing = Boolean(employee);
   const departments = useHRStore((s) => s.departments);
   const employees = useHRStore((s) => s.employees);
+  const locale = useHRStore((s) => s.locale);
   const { createMutation, editMutation } = useEmployeeMutations();
 
   const nextEmployeeId = React.useMemo(() => {
@@ -144,15 +147,20 @@ export function EmployeeFormSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="flex w-full flex-col p-0 sm:max-w-xl">
+      <SheetContent
+        side={locale === "ar" ? "left" : "right"}
+        className="flex w-full flex-col p-0 sm:max-w-xl"
+      >
         <SheetHeader className="border-b border-border px-6 py-4">
           <SheetTitle>
-            {isEditing ? `Edit Employee (${employee?.id})` : "Add New Employee"}
+            {isEditing
+              ? t("employees.editSheetTitle", { id: employee?.id ?? "" })
+              : t("employees.addSheetTitle")}
           </SheetTitle>
           <SheetDescription>
             {isEditing
-              ? "Update workforce details, role assignment, and compensation."
-              : "Onboard a new team member into the NEXHR employee directory."}
+              ? t("employees.editSheetDesc")
+              : t("employees.addSheetDesc")}
           </SheetDescription>
         </SheetHeader>
 
@@ -163,7 +171,7 @@ export function EmployeeFormSheet({
           <div className="flex-1 space-y-4 overflow-y-auto px-6 py-5">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="emp-id">Employee ID</Label>
+                <Label htmlFor="emp-id">{t("common.employeeId")}</Label>
                 <Input
                   id="emp-id"
                   {...register("id")}
@@ -176,7 +184,7 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="emp-fullname">Full Name</Label>
+                <Label htmlFor="emp-fullname">{t("employees.fullName")}</Label>
                 <Input
                   id="emp-fullname"
                   {...register("fullName")}
@@ -190,7 +198,9 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="emp-email">Corporate Email</Label>
+                <Label htmlFor="emp-email">
+                  {t("employees.corporateEmail")}
+                </Label>
                 <Input
                   id="emp-email"
                   type="email"
@@ -205,7 +215,7 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="emp-phone">Phone Number</Label>
+                <Label htmlFor="emp-phone">{t("employees.phoneNumber")}</Label>
                 <Input
                   id="emp-phone"
                   {...register("phone")}
@@ -219,7 +229,7 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label>Gender</Label>
+                <Label>{t("employees.gender")}</Label>
                 <Controller
                   control={control}
                   name="gender"
@@ -244,7 +254,7 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="emp-dob">Date of Birth</Label>
+                <Label htmlFor="emp-dob">{t("employees.dateOfBirth")}</Label>
                 <Input id="emp-dob" type="date" {...register("dateOfBirth")} />
                 {errors.dateOfBirth && (
                   <p className="text-xs text-destructive">
@@ -254,7 +264,7 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label>Department</Label>
+                <Label>{t("common.department")}</Label>
                 <Controller
                   control={control}
                   name="department"
@@ -269,7 +279,9 @@ export function EmployeeFormSheet({
                       <SelectContent>
                         {departments.map((d) => (
                           <SelectItem key={d.id} value={d.name}>
-                            {d.name}
+                            {t(`departmentsMap.${d.name}`, {
+                              defaultValue: d.name,
+                            })}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -279,7 +291,9 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="emp-designation">Designation</Label>
+                <Label htmlFor="emp-designation">
+                  {t("common.designation")}
+                </Label>
                 <Input
                   id="emp-designation"
                   {...register("designation")}
@@ -293,7 +307,7 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label>Employment Type</Label>
+                <Label>{t("employees.employmentType")}</Label>
                 <Controller
                   control={control}
                   name="employmentType"
@@ -306,9 +320,9 @@ export function EmployeeFormSheet({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {EMPLOYMENT_TYPES.map((t) => (
-                          <SelectItem key={t} value={t}>
-                            {t}
+                        {EMPLOYMENT_TYPES.map((typeOpt) => (
+                          <SelectItem key={typeOpt} value={typeOpt}>
+                            {typeOpt}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -318,7 +332,9 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="emp-joining">Joining Date</Label>
+                <Label htmlFor="emp-joining">
+                  {t("employees.joiningDate")}
+                </Label>
                 <Input
                   id="emp-joining"
                   type="date"
@@ -332,7 +348,7 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="emp-salary">Annual CTC (INR ₹)</Label>
+                <Label htmlFor="emp-salary">{t("employees.annualCtc")}</Label>
                 <Input
                   id="emp-salary"
                   type="number"
@@ -347,7 +363,9 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="emp-manager">Reporting Manager</Label>
+                <Label htmlFor="emp-manager">
+                  {t("employees.reportingManager")}
+                </Label>
                 <Input
                   id="emp-manager"
                   {...register("manager")}
@@ -361,7 +379,7 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label>Work Location</Label>
+                <Label>{t("employees.workLocation")}</Label>
                 <Controller
                   control={control}
                   name="location"
@@ -386,7 +404,7 @@ export function EmployeeFormSheet({
               </div>
 
               <div className="space-y-1.5">
-                <Label>Employment Status</Label>
+                <Label>{t("employees.employmentStatus")}</Label>
                 <Controller
                   control={control}
                   name="status"
@@ -401,7 +419,7 @@ export function EmployeeFormSheet({
                       <SelectContent>
                         {EMPLOYEE_STATUSES.map((st) => (
                           <SelectItem key={st} value={st}>
-                            {st}
+                            {t(`statuses.${st}`, { defaultValue: st })}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -412,7 +430,9 @@ export function EmployeeFormSheet({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="emp-avatar">Profile Image URL (Optional)</Label>
+              <Label htmlFor="emp-avatar">
+                {t("employees.profileImageUrl")}
+              </Label>
               <Input
                 id="emp-avatar"
                 {...register("profileImage")}
@@ -427,10 +447,12 @@ export function EmployeeFormSheet({
               variant="outline"
               onClick={() => onOpenChange(false)}
             >
-              Cancel
+              {t("common.cancel")}
             </Button>
             <Button type="submit" disabled={isSubmitting}>
-              {isEditing ? "Save Changes" : "Create Employee"}
+              {isEditing
+                ? t("common.saveChanges")
+                : t("employees.createEmployee")}
             </Button>
           </SheetFooter>
         </form>
