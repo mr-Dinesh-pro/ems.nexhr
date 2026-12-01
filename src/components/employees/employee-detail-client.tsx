@@ -19,6 +19,7 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { EmployeeFormSheet } from "@/components/employees/employee-form-sheet";
 import { EmployeeAvatar } from "@/components/shared/employee-avatar";
+import { PageSkeleton } from "@/components/shared/page-skeleton";
 import { StatusBadge } from "@/components/shared/status-badge";
 import {
   AlertDialog,
@@ -61,6 +62,7 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const employees = useHRStore((s) => s.employees);
+  const hasHydrated = useHRStore((s) => s.hasHydrated);
   const attendance = useHRStore((s) => s.attendance);
   const leaves = useHRStore((s) => s.leaves);
   const payroll = useHRStore((s) => s.payroll);
@@ -71,6 +73,10 @@ export function EmployeeDetailClient({ id }: EmployeeDetailClientProps) {
   const [deleteOpen, setDeleteOpen] = React.useState(false);
 
   const employee = employees.find((e) => e.id === id);
+
+  if (!employee && !hasHydrated) {
+    return <PageSkeleton />;
+  }
 
   if (!employee) {
     return (
