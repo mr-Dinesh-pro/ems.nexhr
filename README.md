@@ -28,16 +28,16 @@ You can edit the administrator profile at any time on **`/settings` → Profile*
 ## Key Features & Modules
 
 - **Executive Overview (`/dashboard`)**
+  - **Saudi Corporate Executive Bar**: Riyadh HQ indicator, `Sun – Thu` workweek, `Mudad WPS & GOSI Synced`, `Nitaqat: Platinum`, and `Vision 2030 Ready` status badges.
   - Live KPI cards: **Total Employees (248)**, **Present Today (219)**, **On Leave (18)**, and **Open Positions (12)** with month-over-month comparison indicators.
-  - **Employee Growth Chart**: Interactive 12-month headcount & monthly joiner trend visualization.
+  - **Employee Growth Chart**: Interactive 12-month headcount & monthly joiner trend visualization in the Saudi Emerald corporate palette.
   - **Department Distribution Chart**: Interactive SVG donut chart across all 6 core departments (Engineering: 85, Sales: 48, Marketing: 42, Operations: 30, Finance: 25, Human Resources: 18).
-  - **Attendance Overview & Leave Statistics**: Live daily check-in breakdown and leave outcome tracking.
-  - **Recent Employees & Recent Activities**: Latest hires table and live People Operations audit timeline.
+  - **Attendance Overview & Leave Statistics**: Symmetric daily check-in breakdown and leave outcome mini-card grids.
+  - **Recent Employees & Recent Activities**: 9-row latest hires table (zero desktop overflow) paired with a live People Operations audit timeline.
 - **Employee Management (`/employees` & `/employees/[id]`)**
   - Search by name, employee ID, email, or designation; filter by department and employment status.
-  - Multi-column sorting (`ID`, `Name`, `Department`, `Joined`, `Annual CTC`, `Status`) and pagination.
-  - Full CRUD via React Hook Form + Zod validation in a slide-over `Sheet` drawer, `AlertDialog` delete confirmation, and CSV export.
-  - Dedicated employee profile page (`/employees/[id]`) with personal details, employment summary, attendance logs, leave history, payslips, and appraisal score.
+  - Multi-column sorting (`ID`, `Name`, `Department`, `Joined`, `Annual CTC`, `Status`), default **15-row pagination** (`10 / 15 / 25 / 50` selector), and CSV export.
+  - Full CRUD via React Hook Form + Zod validation (`+966` phone & KSA cities) in a slide-over `Sheet` drawer, `AlertDialog` delete confirmation, and dynamic profile pages (`/employees/[id]`) with attendance logs, leave history, payslips, and appraisal score.
 - **Department Management (`/departments`)**
   - Department cards showing department head, live staff count, annual budget in SAR (`SAR`), and active projects.
   - Add, edit, and delete departments, plus a slide-over drawer to browse all employees in a department.
@@ -61,12 +61,13 @@ You can edit the administrator profile at any time on **`/settings` → Profile*
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router, Turbopack, Cache Components)
+- **Framework:** Next.js 16 (App Router, Turbopack, SSR & Dynamic Routes)
 - **Language:** React 19, TypeScript (`strict: true`)
 - **Styling & UI:** Tailwind CSS v4, Shadcn UI (Radix UI), Lucide React, Sonner
+- **Internationalization:** `i18next`, `react-i18next` (English LTR / Arabic RTL with `DirectionProvider`)
 - **Forms & Validation:** React Hook Form, Zod, `@hookform/resolvers`
-- **State & Caching:** Zustand (`persist` to `localStorage`) + TanStack React Query v5
-- **Theming:** `next-themes` (Light, Dark, System)
+- **State & Caching:** Zustand (`persist` with `skipHydration` + post-mount `rehydrate()`) + TanStack React Query v5
+- **Theming:** `next-themes` (Light, Dark, System) — Saudi Emerald & Gold palette
 
 ---
 
@@ -110,7 +111,7 @@ src/
 │   │   ├── departments/page.tsx        # Department cards & management
 │   │   ├── attendance/page.tsx         # Daily attendance tracking
 │   │   ├── leaves/page.tsx             # Leave requests & approvals
-│   │   ├── payroll/page.tsx            # Monthly payroll & payslips (INR)
+│   │   ├── payroll/page.tsx            # Monthly payroll & payslips (SAR / GOSI / Mudad WPS)
 │   │   ├── recruitment/page.tsx        # Job openings & candidate pipeline
 │   │   ├── performance/page.tsx        # Appraisals & performance reviews
 │   │   └── settings/page.tsx           # Workspace, profile & theme settings
@@ -129,7 +130,7 @@ src/
 │   ├── providers/app-providers.tsx
 │   ├── recruitment/recruitment-client.tsx
 │   ├── settings/settings-client.tsx
-│   ├── shared/                         # Avatar, status badge, page header, skeleton
+│   ├── shared/                         # MetricCard, Avatar, status badge, header, skeleton
 │   └── ui/                             # Shadcn UI primitives
 ├── data/                               # Centralized deterministic mock datasets
 │   ├── activities.ts
@@ -143,10 +144,11 @@ src/
 ├── hooks/use-hr-queries.ts             # TanStack Query wrappers & mutations
 ├── lib/
 │   ├── constants.ts
-│   ├── formatters.ts                   # INR currency, dates, initials, CSV export
+│   ├── formatters.ts                   # SAR currency, dates, initials, CSV export
+│   ├── i18n/                           # English & Arabic translations + i18next config
 │   └── utils.ts
 ├── schemas/hr-schemas.ts               # Zod validation schemas
-├── store/use-hr-store.ts               # Zustand store with localStorage persistence
+├── store/use-hr-store.ts               # Zustand store (skipHydration + localStorage persistence)
 └── types/index.ts                      # Strict TypeScript domain interfaces
 ```
 
