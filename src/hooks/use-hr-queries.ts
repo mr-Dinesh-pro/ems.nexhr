@@ -71,6 +71,61 @@ export function useEmployeeMutations() {
   return { createMutation, editMutation, removeMutation };
 }
 
+export interface ToggleEmployeeStatusVariables {
+  id: string;
+  status: "Active" | "Inactive";
+}
+
+export interface ToggleEmployeeStatusResponse {
+  employee: Employee;
+  previousStatus: Employee["status"];
+  updatedAt: string;
+  message: string;
+}
+
+export function useToggleEmployeeStatusMutation() {
+  const queryClient = useQueryClient();
+  const updateEmployee = useHRStore((s) => s.updateEmployee);
+
+  return useMutation<
+    ToggleEmployeeStatusResponse,
+    Error,
+    ToggleEmployeeStatusVariables
+  >({
+    mutationFn: async ({ id, status }) => {
+      const response = await fetch(
+        `/api/employees/${encodeURIComponent(id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        }
+      );
+
+      let data: (ToggleEmployeeStatusResponse & { error?: string }) | null =
+        null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+
+      if (!response.ok || !data?.employee) {
+        throw new Error(
+          data?.error ??
+            `Failed to update employee status (HTTP ${response.status})`
+        );
+      }
+
+      return data;
+    },
+    onSuccess: (data, variables) => {
+      updateEmployee(variables.id, { status: data.employee.status });
+      queryClient.invalidateQueries({ queryKey: ["hr"] });
+    },
+  });
+}
+
 export function useAttendanceQuery(date: string) {
   const attendance = useHRStore((s) => s.attendance);
   const filtered = attendance.filter((r) => r.date === date);

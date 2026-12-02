@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Download,
   Eye,
+  Loader2,
   MoreHorizontal,
   Pencil,
   Plus,
@@ -49,6 +50,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import {
   Table,
   TableBody,
@@ -57,7 +59,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useEmployeeMutations, useEmployeesQuery } from "@/hooks/use-hr-queries";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
+  useEmployeeMutations,
+  useEmployeesQuery,
+  useToggleEmployeeStatusMutation,
+} from "@/hooks/use-hr-queries";
 import { EMPLOYEE_STATUSES } from "@/lib/constants";
 import { downloadCSV, formatDate, formatSAR } from "@/lib/formatters";
 import { useHRStore } from "@/store/use-hr-store";
@@ -77,6 +89,23 @@ export function EmployeesClient() {
   const { data: employees } = useEmployeesQuery();
   const departments = useHRStore((s) => s.departments);
   const { removeMutation } = useEmployeeMutations();
+  const toggleStatusMutation = useToggleEmployeeStatusMutation();
+  const [updatingIds, setUpdatingIds] = React.useState<Set<string>>(
+    () => new Set()
+  );
+
+  const statusCounts = React.useMemo(() => {
+    const counts = {
+      Active: 0,
+      "On Leave": 0,
+      Probation: 0,
+      Inactive: 0,
+    };
+    for (const emp of employees) {
+      counts[emp.status] += 1;
+    }
+    return counts;
+  }, [employees]);
 
   const [search, setSearch] = React.useState("");
   const [departmentFilter, setDepartmentFilter] = React.useState("all");
@@ -181,6 +210,47 @@ export function EmployeesClient() {
     await removeMutation.mutateAsync(deleteTarget.id);
     toast.success(`Deleted ${deleteTarget.fullName} (${deleteTarget.id})`);
     setDeleteTarget(null);
+  };
+
+  const handleToggleStatus = async (
+    emp: Employee,
+    nextStatus: "Active" | "Inactive"
+  ) => {
+    if (emp.status !== "Active" && emp.status !== "Inactive") return;
+
+    setUpdatingIds((prev) => {
+      const next = new Set(prev);
+      next.add(emp.id);
+      return next;
+    });
+
+    try {
+      await toggleStatusMutation.mutateAsync({
+        id: emp.id,
+        status: nextStatus,
+      });
+      toast.success(
+        t("employees.statusUpdateSuccess", {
+          name: emp.fullName,
+          status: t(`statuses.${nextStatus}`, { defaultValue: nextStatus }),
+        })
+      );
+    } catch (error) {
+      const reason =
+        error instanceof Error ? error.message : "Unexpected network error";
+      toast.error(
+        t("employees.statusUpdateError", {
+          name: emp.fullName,
+          reason,
+        })
+      );
+    } finally {
+      setUpdatingIds((prev) => {
+        const next = new Set(prev);
+        next.delete(emp.id);
+        return next;
+      });
+    }
   };
 
   return (
@@ -288,6 +358,41 @@ export function EmployeesClient() {
               )}
             </div>
           </div>
+
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border/60 pt-3 text-xs">
+            {EMPLOYEE_STATUSES.map((st) => {
+              const activeChip = statusFilter === st;
+              const dotClass =
+                st === "Active"
+                  ? "bg-emerald-500"
+                  : st === "On Leave"
+                    ? "bg-amber-500"
+                    : st === "Probation"
+                      ? "bg-violet-500"
+                      : "bg-slate-400";
+              return (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => {
+                    setStatusFilter((prev) => (prev === st ? "all" : st));
+                    setPage(1);
+                  }}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-medium transition-colors ${
+                    activeChip
+                      ? "border-primary bg-primary/10 text-primary"
+                      : "border-border/70 bg-muted/35 text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                  }`}
+                >
+                  <span className={`size-1.5 rounded-full ${dotClass}`} />
+                  <span>{t(`statuses.${st}`, { defaultValue: st })}</span>
+                  <span className="font-semibold text-foreground tabular-nums">
+                    {statusCounts[st]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </CardContent>
       </Card>
 
@@ -319,8 +424,9 @@ export function EmployeesClient() {
               </Button>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <Table>
+            <TooltipProvider delayDuration={150}>
+              <div className="overflow-x-auto">
+                <Table>
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
                     <TableHead className="ps-5">
@@ -437,7 +543,64 @@ export function EmployeesClient() {
                         {formatSAR(emp.salary)}
                       </TableCell>
                       <TableCell>
-                        <StatusBadge status={emp.status} />
+                        {(() => {
+                          const isToggleable =
+                            emp.status === "Active" ||
+                            emp.status === "Inactive";
+                          const isUpdating = updatingIds.has(emp.id);
+                          const translatedStatus = t(`statuses.${emp.status}`, {
+                            defaultValue: emp.status,
+                          });
+
+                          return (
+                            <div className="flex items-center gap-2.5">
+                              {isToggleable ? (
+                                <Switch
+                                  size="sm"
+                                  checked={emp.status === "Active"}
+                                  disabled={isUpdating}
+                                  aria-label={t("employees.toggleStatusLabel", {
+                                    name: emp.fullName,
+                                  })}
+                                  onCheckedChange={(checked) =>
+                                    void handleToggleStatus(
+                                      emp,
+                                      checked ? "Active" : "Inactive"
+                                    )
+                                  }
+                                />
+                              ) : (
+                                <Tooltip>
+                                  <TooltipTrigger asChild>
+                                    <span className="inline-flex items-center">
+                                      <Switch
+                                        size="sm"
+                                        checked={false}
+                                        disabled
+                                        aria-label={t(
+                                          "employees.statusLockedTooltip",
+                                          { status: translatedStatus }
+                                        )}
+                                      />
+                                    </span>
+                                  </TooltipTrigger>
+                                  <TooltipContent>
+                                    {t("employees.statusLockedTooltip", {
+                                      status: translatedStatus,
+                                    })}
+                                  </TooltipContent>
+                                </Tooltip>
+                              )}
+                              <StatusBadge status={emp.status} />
+                              {isUpdating && (
+                                <Loader2
+                                  className="size-3.5 animate-spin text-muted-foreground"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </div>
+                          );
+                        })()}
                       </TableCell>
                       <TableCell className="pe-5 text-end">
                         <DropdownMenu>
@@ -481,7 +644,8 @@ export function EmployeesClient() {
                   ))}
                 </TableBody>
               </Table>
-            </div>
+              </div>
+            </TooltipProvider>
           )}
 
           {/* Pagination */}
