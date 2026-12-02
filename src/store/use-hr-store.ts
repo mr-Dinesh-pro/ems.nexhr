@@ -245,8 +245,12 @@ export const useHRStore = create<HRStoreState>()(
             ? [
                 createActivity(
                   "profile_updated",
-                  "Employee profile updated",
-                  `Updated profile details for ${updates.fullName ?? target.fullName} (${id}).`,
+                  updates.status && updates.status !== target.status
+                    ? "Employee status updated"
+                    : "Employee profile updated",
+                  updates.status && updates.status !== target.status
+                    ? `Changed status for ${updates.fullName ?? target.fullName} (${id}) from ${target.status} to ${updates.status}.`
+                    : `Updated profile details for ${updates.fullName ?? target.fullName} (${id}).`,
                   actor
                 ),
                 ...state.activities,

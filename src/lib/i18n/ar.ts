@@ -145,6 +145,7 @@ export const arTranslations = {
     saudiVisionTag: "متوافق مع رؤية 2030",
     approvalRate: "نسبة الموافقة",
     totalRequestsCount: "{{count}} طلبات إجازة",
+    activeWorkforceSummary: "{{active}} نشط · {{inactive}} غير نشط",
   },
   employees: {
     title: "الموظفون",
@@ -197,6 +198,10 @@ export const arTranslations = {
     leaveHistory: "سجل الإجازات",
     recentPayslips: "قسائم الرواتب الأخيرة",
     performanceAppraisal: "تقييم الأداء",
+    toggleStatusLabel: "تبديل الحالة النشطة للموظف {{name}}",
+    statusLockedTooltip: "الحالة مقفلة أثناء {{status}}",
+    statusUpdateSuccess: "تم تحديث حالة {{name}} إلى {{status}}",
+    statusUpdateError: "تعذر تحديث حالة {{name}}: {{reason}}",
   },
   departments: {
     title: "الأقسام",

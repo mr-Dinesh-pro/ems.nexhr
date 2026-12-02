@@ -35,6 +35,16 @@ export function DashboardOverview() {
   const activities = useHRStore((s) => s.activities);
 
   const totalEmployees = employees.length;
+  const activeEmployees = employees.filter(
+    (e) => e.status === "Active"
+  ).length;
+  const inactiveEmployees = employees.filter(
+    (e) => e.status === "Inactive"
+  ).length;
+  const activePct =
+    totalEmployees > 0
+      ? Math.round((activeEmployees / totalEmployees) * 100)
+      : 0;
   const todayAttendance = attendance.filter((a) => a.date === TODAY_ISO);
   const presentToday = todayAttendance.filter(
     (a) => a.status === "Present" || a.status === "Late"
@@ -103,12 +113,15 @@ export function DashboardOverview() {
         <StatCard
           title={t("dashboard.totalEmployees")}
           value={totalEmployees}
-          change="+4.2%"
+          change={`${activePct}%`}
           trend="up"
-          comparisonText={t("common.vsPreviousMonth")}
+          comparisonText={t("dashboard.activeWorkforceSummary", {
+            active: activeEmployees,
+            inactive: inactiveEmployees,
+          })}
           icon={Users}
           accentColor="indigo"
-          progressValue={86}
+          progressValue={activePct}
         />
         <StatCard
           title={t("dashboard.presentToday")}

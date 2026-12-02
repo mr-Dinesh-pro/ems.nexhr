@@ -149,6 +149,7 @@ export const enTranslations = {
     saudiVisionTag: "Vision 2030 Ready",
     approvalRate: "approval rate",
     totalRequestsCount: "{{count}} leave requests",
+    activeWorkforceSummary: "{{active}} active · {{inactive}} inactive",
   },
   employees: {
     title: "Employees",
@@ -205,6 +206,10 @@ export const enTranslations = {
     leaveHistory: "Leave History",
     recentPayslips: "Recent Payslips",
     performanceAppraisal: "Performance Appraisal",
+    toggleStatusLabel: "Toggle active status for {{name}}",
+    statusLockedTooltip: "Locked while status is {{status}}",
+    statusUpdateSuccess: "{{name}} is now {{status}}",
+    statusUpdateError: "Could not update status for {{name}}: {{reason}}",
   },
   departments: {
     title: "Departments",
